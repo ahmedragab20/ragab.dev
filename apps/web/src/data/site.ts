@@ -48,6 +48,13 @@ export const site: SiteConfig = {
   ],
   projects: [
     {
+      name: "roto",
+      description:
+        "Native, local-only macOS menu bar agent — window layout, focus, app hotkeys, clipboard history, emoji picker. Swift/AppKit, ~5 MB, no Electron.",
+      url: "https://github.com/ahmedragab20/roto",
+      tech: ["swift", "appkit", "macos", "native"],
+    },
+    {
       name: "diffing",
       description:
         "Local-first code review + planning tool — human ↔ AI realtime. Web UI, inline comments, plan review, MCP server (37 tools), Rust TUI.",
