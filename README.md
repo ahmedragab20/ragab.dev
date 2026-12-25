@@ -1,12 +1,12 @@
 # ragab.dev
 
-Classic terminal personal site — monorepo.
+Personal site: a home page and blog, with a classic terminal at `/terminal`. Monorepo.
 
 ## Stack
 
 | | |
 | --- | --- |
-| Site | Astro + React islands (Cloudflare) |
+| Site | Astro, with React for the terminal (Cloudflare) |
 | API | Hono (Cloudflare Workers) |
 | Design system | `@ragab/ui` + Storybook |
 | Themes | `@ragab/themes` (rose-pine default, 60+) |
@@ -16,7 +16,7 @@ Classic terminal personal site — monorepo.
 ## Structure
 
 ```
-apps/web              Astro site + terminal
+apps/web              Astro site: home, blog, terminal
 apps/api              Hono worker
 packages/ui           Design system + Storybook
 packages/themes       Palette tokens
@@ -53,6 +53,8 @@ Full Cloudflare setup (domain, token, secrets, custom domains):
 **[docs/deploy-cloudflare.md](./docs/deploy-cloudflare.md)**
 
 ## Terminal commands (v1)
+
+At `/terminal`:
 
 `help` · `whoami` · `blogs` · `blog <slug>` · `announcements` · `contact` · `theme list` · `theme <name>`
 

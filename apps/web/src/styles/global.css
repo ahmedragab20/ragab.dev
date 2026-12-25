@@ -55,7 +55,7 @@ body > main {
   outline-offset: 2px;
 }
 
-/* Shared screen-reader-only utility (BaseLayout live regions + pages) */
+/* Screen-reader-only text */
 .sr-only {
   position: absolute;
   width: 1px;

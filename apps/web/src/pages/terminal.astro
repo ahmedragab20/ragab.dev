@@ -1,0 +1,26 @@
+---
+import { TerminalApp } from "../components/TerminalApp";
+import { site } from "../data/site";
+import TerminalLayout from "../layouts/TerminalLayout.astro";
+import { loadTerminalContent } from "../lib/content";
+
+export const prerender = true;
+
+// Bodies included, so `blog <slug>` and `announcements` read inside the shell.
+const { blogs, announcements } = await loadTerminalContent();
+---
+
+<TerminalLayout
+  title={`Terminal — ${site.name}`}
+  description={`${site.name}’s site as a terminal. Type help to see the commands.`}
+  path="/terminal"
+>
+  <main id="content" style="height: 100%">
+    <h1 class="sr-only">{site.name}’s terminal</h1>
+    <nav class="sr-only" aria-label="Site">
+      <a href="/">Home page</a>
+      <a href="/blog">Blog</a>
+    </nav>
+    <TerminalApp client:idle={{ timeout: 200 }} blogs={blogs} announcements={announcements} />
+  </main>
+</TerminalLayout>

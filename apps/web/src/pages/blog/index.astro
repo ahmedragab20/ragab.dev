@@ -1,66 +1,34 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { TerminalApp } from "../../components/TerminalApp";
-import { loadTerminalContent, withoutBodies } from "../../lib/content";
-import { blogLd, type BlogMeta } from "../../lib/seo";
+import { PostList } from "@ragab/ui/page";
 import { site } from "../../data/site";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { loadPostList } from "../../lib/content";
+import { blogLd } from "../../lib/seo";
 
 export const prerender = true;
 
-const { blogs, announcements } = await loadTerminalContent();
-const leanBlogs = withoutBodies(blogs);
-const leanAnnouncements = withoutBodies(announcements);
-const metas: BlogMeta[] = blogs.map(({ slug, title, date, updated, excerpt, tags }) => ({
-  slug,
-  title,
-  date,
-  updated,
-  excerpt,
-  tags,
-}));
+const posts = await loadPostList();
 ---
 
-<BaseLayout
-  title="Blog — Ahmed Ragab"
-  description="Writing and notes from Ahmed Ragab"
+<PageLayout
+  title={`Blog — ${site.name}`}
+  description={`Writing and notes from ${site.name}`}
   path="/blog"
-  jsonLd={blogLd(metas, site)}
+  jsonLd={blogLd(posts, site)}
 >
-  <main id="content" style="height: 100%">
-    <h1 class="sr-only">Blog</h1>
-    <nav class="sr-only" aria-label="Posts">
-      <ul>
-        {
-          blogs.map((post) => (
-            <li>
-              <a href={`/blog/${post.slug}`}>
-                {post.title}
-                {post.excerpt ? ` — ${post.excerpt}` : ""}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <TerminalApp
-      client:idle={{ timeout: 200 }}
-      blogs={leanBlogs}
-      announcements={leanAnnouncements}
-      boot={{ mode: "blogs" }}
-    />
-  </main>
-</BaseLayout>
-
-<style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-</style>
+  <div class="ragab-page__wrap ragab-writing">
+    {
+      posts.length ? (
+        <>
+          <h1 class="ragab-page__title">Things I’ve written down.</h1>
+          <PostList posts={posts} />
+        </>
+      ) : (
+        <h1 class="ragab-page__title">
+          I haven’t published a post yet. The feed will get it first.
+        </h1>
+      )
+    }
+    <p class="ragab-body ragab-body--link"><a href="/rss.xml">Follow by RSS</a></p>
+  </div>
+</PageLayout>

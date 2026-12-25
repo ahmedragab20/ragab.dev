@@ -6,6 +6,34 @@ export function absolute(path: string): string {
   return new URL(path, BASE_URL).href;
 }
 
+/** Per-page metadata, passed through a layout to SeoHead. */
+export interface SeoMeta {
+  title?: string;
+  description?: string;
+  /** Absolute path for canonical, e.g. `/` or `/blog/foo` */
+  path?: string;
+  /** Open Graph type */
+  ogType?: "website" | "article";
+  /** Set to hide the page from crawlers (e.g. drafts). */
+  noindex?: boolean;
+  /** OG image URL — reserved for a future og:image; nothing emits one today. */
+  image?: string;
+  /** Article metadata, used when ogType="article". */
+  article?: {
+    published: string;
+    modified?: string;
+    tags?: string[];
+    section?: string;
+  };
+  /** JSON-LD nodes (single object or array); wrapped in a @graph. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+/** `github.com/x` → `https://github.com/x` */
+export function externalHref(value: string): string {
+  return value.startsWith("http") ? value : `https://${value}`;
+}
+
 /** Blog post metadata needed to build SEO tags + JSON-LD (bodies optional). */
 export interface BlogMeta {
   slug: string;
@@ -35,8 +63,7 @@ function sameAs(site: SiteConfig): string[] {
   const out: string[] = [];
   for (const key of ["github", "twitter", "linkedin"] as const) {
     const value = site.contact[key];
-    if (!value) continue;
-    out.push(value.startsWith("http") ? value : `https://${value}`);
+    if (value) out.push(externalHref(value));
   }
   return out;
 }

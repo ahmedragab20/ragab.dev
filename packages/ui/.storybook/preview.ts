@@ -9,7 +9,7 @@ const preview: Preview = {
     backgrounds: { disable: true },
     options: {
       storySort: {
-        order: ["Foundation", "Primitives", "Terminal", "Patterns"],
+        order: ["Foundation", "Primitives", "Page", "Terminal", "Patterns"],
       },
     },
   },

@@ -1,0 +1,709 @@
+/* The page surface: home and blog. The terminal's styles live in ../styles.css. */
+@import "@ragab/themes/page.css";
+
+.ragab-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-page);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.ragab-page *,
+.ragab-page *::before,
+.ragab-page *::after {
+  box-sizing: border-box;
+}
+
+.ragab-page a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.ragab-page a:hover {
+  color: var(--accent);
+  text-decoration-thickness: 3px;
+}
+
+.ragab-page :is(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ragab-page__skip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 12px 20px;
+  background: var(--fg);
+  transform: translateY(-120%);
+}
+
+.ragab-page a.ragab-page__skip {
+  color: var(--panel);
+}
+
+.ragab-page__skip:focus {
+  transform: none;
+}
+
+.ragab-page > main {
+  flex: 1;
+}
+
+.ragab-page > main:focus {
+  outline: none;
+}
+
+.ragab-page__wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-inline: max(
+    clamp(18px, 5vw, 72px),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+}
+
+/* ── Header and footer ── */
+
+.ragab-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 32px;
+  padding-top: 16px;
+}
+
+.ragab-page-header a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.ragab-page-header a:hover {
+  text-decoration: underline;
+}
+
+.ragab-page-header__home {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.ragab-page-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.ragab-page-footer {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ragab-page-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 64px;
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.ragab-page-footer__title {
+  margin: 0;
+  font-size: clamp(2.375rem, 5.6vw, 5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.ragab-page-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+.ragab-page-footer__links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.ragab-page .ragab-page-footer a:hover {
+  color: inherit;
+}
+
+.ragab-page .ragab-page-footer a:focus-visible {
+  outline-color: var(--on-accent);
+}
+
+/* ── Slips: words said by mistake, shown until the reader takes them out ── */
+
+.ragab-slip {
+  color: var(--dim);
+  font-weight: 300;
+  text-decoration-thickness: 0.06em;
+}
+
+.ragab-slips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 520px;
+}
+
+.ragab-slips__note {
+  margin: 0;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.ragab-slips__btn {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1.5px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ragab-slips__btn:hover {
+  background: var(--fg);
+  color: var(--panel);
+}
+
+.ragab-slips__out,
+[data-slips="out"] :is(.ragab-slip, .ragab-slips__in) {
+  display: none;
+}
+
+[data-slips="out"] .ragab-slips__out {
+  display: inline;
+}
+
+/* ── Type ── */
+
+.ragab-page__title {
+  margin: 0;
+  font-size: clamp(2.375rem, 6.5vw, 5.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: pretty;
+}
+
+.ragab-big {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.55vw, 3.125rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.ragab-big--mid {
+  font-size: clamp(1.625rem, 3vw, 2.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ragab-big--small {
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+}
+
+.ragab-body {
+  margin: 24px 0 0;
+  max-width: 600px;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.ragab-body + .ragab-body {
+  margin-top: 20px;
+}
+
+.ragab-body--link a {
+  font-weight: 600;
+}
+
+.ragab-body--links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+/* ── Sections ── */
+
+.ragab-hero {
+  padding-block: clamp(40px, 5.6vw, 80px) clamp(56px, 7vw, 104px);
+}
+
+.ragab-hero__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.ragab-hero__row > .ragab-slips {
+  flex: 1 1 400px;
+}
+
+.ragab-founders {
+  flex: 0 1 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--fg);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.ragab-page a.ragab-founders,
+.ragab-page a.ragab-founders:hover {
+  color: var(--panel);
+  text-decoration: none;
+}
+
+.ragab-founders:hover {
+  background: var(--accent);
+}
+
+.ragab-founders__why {
+  font-weight: 300;
+  text-wrap: pretty;
+}
+
+.ragab-founders__go {
+  font-weight: 600;
+}
+
+.ragab-band {
+  background: var(--panel);
+}
+
+.ragab-sawt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px 72px;
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.ragab-sawt__intro {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+.ragab-sawt__intro .ragab-big + .ragab-body {
+  margin-top: 28px;
+}
+
+.ragab-sawt-mark {
+  flex: 0 1 380px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+}
+
+.ragab-sawt-mark svg {
+  width: min(230px, 56vw);
+  height: auto;
+  color: var(--sawt-ink);
+}
+
+.ragab-sawt-mark figcaption {
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ragab-sawt__pairs {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 32px 48px;
+  padding-top: 8px;
+}
+
+.ragab-sawt__model {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 28px 72px;
+  padding-top: clamp(28px, 3.4vw, 44px);
+  border-top: 1.5px solid var(--border);
+}
+
+.ragab-sawt__model-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ragab-said {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ragab-said > p {
+  margin: 0;
+}
+
+.ragab-said__said {
+  color: var(--dim);
+  font-weight: 300;
+}
+
+.ragab-said__typed {
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.ragab-said__why {
+  color: var(--dim);
+}
+
+.ragab-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 72px;
+  padding-top: clamp(64px, 8vw, 120px);
+}
+
+.ragab-split > .ragab-big {
+  flex: 1 1 560px;
+}
+
+.ragab-split__side {
+  flex: 1 1 340px;
+  max-width: 460px;
+}
+
+.ragab-split__side > .ragab-body:first-child {
+  margin-top: 8px;
+}
+
+.ragab-split--center {
+  align-items: center;
+}
+
+.ragab-split--center > :first-child {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.ragab-jobs-section {
+  padding-top: clamp(72px, 9vw, 136px);
+}
+
+.ragab-jobs-section > .ragab-big {
+  max-width: 1000px;
+}
+
+.ragab-jobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 28px 40px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ragab-jobs li {
+  padding-top: 14px;
+  border-top: 1.5px solid var(--border);
+}
+
+.ragab-jobs h3 {
+  margin: 0;
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+
+.ragab-jobs p {
+  margin: 4px 0 0;
+  text-wrap: pretty;
+}
+
+.ragab-jobs__note {
+  color: var(--muted);
+}
+
+.ragab-duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 56px 72px;
+  padding-block: clamp(72px, 9vw, 136px) clamp(64px, 8vw, 112px);
+}
+
+/* ── gx-ui dialog samples: that system's look, not this page's ── */
+
+.ragab-gx {
+  flex: 1 1 380px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ragab-gx-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--gx-line);
+  border-radius: 20px;
+  background: var(--gx-panel);
+  box-shadow: 0 18px 40px var(--gx-shadow);
+  color: var(--gx-ink);
+  font-family: var(--gx-font);
+}
+
+.ragab-gx-dialog__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gx-danger-wash);
+  color: var(--gx-danger);
+}
+
+.ragab-gx-dialog__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ragab-gx-dialog__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ragab-gx-dialog__body {
+  color: var(--gx-soft);
+  font-size: 0.875rem;
+}
+
+.ragab-gx-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ragab-gx-dialog__btn {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--gx-control-line);
+  border-radius: 8px;
+  background: var(--gx-panel);
+  box-shadow: 0 1px 2px var(--gx-shadow);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ragab-gx-dialog__btn--danger {
+  border-color: var(--gx-danger-line);
+  background: var(--gx-danger);
+  color: var(--gx-on-danger);
+}
+
+/* ── Writing ── */
+
+.ragab-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ragab-posts li {
+  padding-top: 14px;
+  border-top: 1.5px solid var(--border);
+}
+
+.ragab-posts a {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ragab-posts p {
+  margin: 4px 0 0;
+  max-width: 640px;
+  text-wrap: pretty;
+}
+
+.ragab-posts time,
+.ragab-post__meta {
+  color: var(--muted);
+}
+
+.ragab-writing {
+  padding-block: clamp(40px, 5.6vw, 80px) clamp(64px, 8vw, 112px);
+}
+
+.ragab-post__meta {
+  margin: 20px 0 0;
+}
+
+.ragab-post__body {
+  max-width: 720px;
+  margin-top: clamp(32px, 4vw, 56px);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.ragab-post__body > :first-child {
+  margin-top: 0;
+}
+
+.ragab-post__body :is(h2, h3, h4) {
+  margin: 2em 0 0;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.ragab-post__body h2 {
+  font-size: 1.75rem;
+}
+
+.ragab-post__body h3 {
+  font-size: 1.375rem;
+}
+
+.ragab-post__body h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.ragab-post__body :is(p, ul, ol, blockquote, pre, table, figure, hr) {
+  margin: 1.1em 0 0;
+}
+
+.ragab-post__body :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+
+.ragab-post__body li + li {
+  margin-top: 0.4em;
+}
+
+.ragab-post__body blockquote {
+  padding-inline-start: 20px;
+  border-inline-start: 1.5px solid var(--border);
+}
+
+.ragab-post__body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ragab-post__body hr {
+  border: 0;
+  border-top: 1.5px solid var(--border);
+}
+
+.ragab-post__body :is(code, pre) {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9375rem;
+}
+
+.ragab-post__body :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--panel);
+}
+
+.ragab-post__body pre {
+  padding: 18px 20px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+.ragab-post__body table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.ragab-post__body :is(th, td) {
+  padding: 8px 20px 8px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.ragab-post__body :is(.ragab-prose__embed, .ragab-prose__callout) {
+  margin-top: 1.4em;
+}
+
+.ragab-post__body .ragab-prose__embed-label,
+.ragab-post__body .ragab-prose__callout-tag {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ragab-post__body .ragab-prose__embed-label::first-letter,
+.ragab-post__body .ragab-prose__callout-tag::first-letter {
+  text-transform: uppercase;
+}
+
+.ragab-post__body .ragab-prose__embed-frame {
+  margin-top: 8px;
+  aspect-ratio: 16 / 9;
+}
+
+.ragab-post__body .ragab-prose__embed-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ragab-post__body .ragab-prose__callout {
+  padding: 18px 20px;
+  background: var(--panel);
+}
+
+.ragab-post__body .ragab-prose__callout-body > :first-child {
+  margin-top: 4px;
+}

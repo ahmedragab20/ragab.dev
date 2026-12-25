@@ -1,15 +1,15 @@
 # Architecture
 
-Personal site for **ragab.dev** — classic terminal UI, content-backed, edge-deployed.
+Personal site for **ragab.dev** — a home page and blog, plus a classic terminal, content-backed and edge-deployed.
 
 ## Principles
 
 | Principle | How it shows up |
 | --- | --- |
-| Minimal | Few surfaces: shell, content, themes |
-| Terminal-like | Prompt, commands, monospaced design system |
+| Minimal | Few surfaces: page, blog, terminal |
+| Spoken | The home page reads as dictated; its slips come out with one button |
 | Modern | Astro + React islands, edge runtime |
-| Interactive | Terminal as the primary navigation |
+| Interactive | A full terminal at `/terminal` |
 | Creative | 50+ themes, subtle motion, content as commands |
 
 ## Stack
@@ -48,7 +48,8 @@ Browser
   │
   ├─► apps/web  (Astro on CF)  ── MDX content collections
   │       │
-  │       └─ React island: <Terminal />
+  │       ├─ /, /blog: static, parts from @ragab/ui/page
+  │       └─ /terminal: React island <TerminalApp />
   │              uses @ragab/ui + @ragab/themes
   │
   └─► apps/api  (Hono Worker)  ── /health, future endpoints
@@ -87,7 +88,7 @@ Local:
 
 ### Terminal MDX
 
-Posts are not plain text dumps. `TerminalProse` compiles MD/MDX client-side with:
+In the terminal, posts are not plain text dumps. `TerminalProse` compiles MD/MDX client-side with:
 
 - GFM (tables, strikethrough, task lists)
 - Shiki code highlighting
@@ -105,16 +106,20 @@ Terminal commands map to content:
 | `contact` | site config |
 | `theme *` | `@ragab/themes` |
 
-### Routes = same terminal, different boot
+### Routes
 
-| Route | Shell | Boot |
+| Route | What it is | Layout |
 | --- | --- | --- |
-| `/` | Terminal | home banner |
-| `/blog` | Terminal | runs `blogs` |
-| `/blog/[slug]` | Terminal | runs `blog <slug>` |
+| `/` | Home page | `PageLayout` |
+| `/blog` | List of posts | `PageLayout` |
+| `/blog/[slug]` | One post, rendered by Astro | `PageLayout` |
+| `/terminal` | The terminal, home banner | `TerminalLayout` |
+| `/rss.xml` | Feed | none |
 
-Announcements stay terminal-only (`announcements` command) for v1 — no dedicated routes yet.
-There is **one** interactive surface; URLs only change the starting buffer so posts are shareable.
+Both layouts share `SeoHead`. Announcements stay terminal-only (`announcements` command) for v1.
+
+The home page ships no React to the browser. Its one button is a few lines of script (`bindSlips`) that set
+`data-slips` on `<html>`; CSS hides the slips.
 
 ## Command surface (v1)
 
@@ -129,6 +134,7 @@ Shell: `help` `clear` `ls` `neofetch`
 - Persistence: `localStorage` key `ragab.dev.theme`
 - Apply: set CSS custom properties on `:root`
 - Documented in Storybook under **Themes**
+- Terminal only. The home page and blog have one look, `data-theme="out-loud"` from `@ragab/themes/page.css`
 
 ## What Hono owns (now vs later)
 

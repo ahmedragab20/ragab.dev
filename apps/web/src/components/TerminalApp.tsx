@@ -47,9 +47,8 @@ import {
   tokenizeInput,
   type CompletionResult,
 } from "../lib/suggest";
-import { announce, focusEl } from "../lib/a11y";
-import { isCoarseOrNarrow, loadUiMode, persistUiMode, type UiMode } from "../lib/uiMode";
-import { BrowseApp } from "./BrowseApp";
+import { focusEl } from "../lib/a11y";
+import { isCoarseOrNarrow } from "../lib/pointer";
 
 export type ContentItem = {
   slug: string;
@@ -59,21 +58,19 @@ export type ContentItem = {
   excerpt?: string;
   tags?: string[];
   pinned?: boolean;
-  /** MD/MDX body — omit on home to keep the island props small. */
+  /** MD/MDX body, rendered in the shell. */
   body?: string;
 };
-
-export type TerminalBoot = { mode: "home" } | { mode: "blogs" } | { mode: "blog"; slug: string };
 
 export type TerminalAppProps = {
   blogs: ContentItem[];
   announcements: ContentItem[];
-  boot?: TerminalBoot;
 };
 
-type TerminalInnerProps = TerminalAppProps & {
-  onOpenBrowse: () => void;
-};
+/** The page view replaced browse mode; it lives at the site root. */
+function openPage() {
+  window.location.assign("/");
+}
 
 type TextEntry = {
   kind: "text";
@@ -160,59 +157,48 @@ function isEditableTarget(el: EventTarget | null): boolean {
 }
 
 /** Boot buffer shared by SSR first paint + client (DEFAULT_THEME for hydration match). */
-function buildBootLines(boot: TerminalBoot, blogs: ContentItem[], themeName: string): Draft[] {
-  if (boot.mode === "home") {
-    const writing =
-      blogs.length > 0 ? `notes on ai + web (${blogs.length})` : "notes on ai + web · soon";
-    return [
-      { text: "whoami", echo: true },
-      { text: site.name, tone: "bright" },
-      {
-        text: `${site.role} · ${site.location} · ● ${site.status}`,
-        tone: "gold",
-      },
-      { text: "" },
-      ...site.bio.map((l) => ({ text: l, tone: "foam" as const })),
-      { text: "" },
-      { text: "▸ about      who i am, what i do", action: "whoami" },
-      {
-        text: `▸ projects   selected work (${site.projects.length})`,
-        action: "projects",
-      },
-      {
-        text: `▸ tools      daily toolchain (${site.tools?.length ?? 0})`,
-        action: "tools",
-      },
-      { text: `▸ writing    ${writing}`, action: "blogs" },
-      {
-        text: "▸ contact    email · github · x · linkedin",
-        action: "contact",
-      },
-      { text: "▸ browse     page view (default)", action: "browse" },
-      { text: "" },
-      {
-        text: `theme: ${themeName}  ·  ${themeNames.length} palettes`,
-        tone: "dim",
-      },
-      {
-        text: "tip: type browse for the page view · Tab completes · tour for a walkthrough",
-        tone: "accent",
-      },
-      { text: "" },
-    ];
-  }
-  if (boot.mode === "blogs") {
-    return [{ text: "blogs", echo: true }, ...listBlogs(blogs), { text: "" }];
-  }
-  return [{ text: `blog ${boot.slug}`, echo: true }, ...readBlog(boot.slug, blogs), { text: "" }];
+function buildBootLines(blogs: ContentItem[], themeName: string): Draft[] {
+  const writing =
+    blogs.length > 0 ? `notes on ai + web (${blogs.length})` : "notes on ai + web · soon";
+  return [
+    { text: "whoami", echo: true },
+    { text: site.name, tone: "bright" },
+    {
+      text: `${site.role} · ${site.location} · ● ${site.status}`,
+      tone: "gold",
+    },
+    { text: "" },
+    ...site.bio.map((l) => ({ text: l, tone: "foam" as const })),
+    { text: "" },
+    { text: "▸ about      who i am, what i do", action: "whoami" },
+    {
+      text: `▸ projects   selected work (${site.projects.length})`,
+      action: "projects",
+    },
+    {
+      text: `▸ tools      daily toolchain (${site.tools?.length ?? 0})`,
+      action: "tools",
+    },
+    { text: `▸ writing    ${writing}`, action: "blogs" },
+    {
+      text: "▸ contact    email · github · x · linkedin",
+      action: "contact",
+    },
+    { text: "▸ browse     back to the page view", action: "browse" },
+    { text: "" },
+    {
+      text: `theme: ${themeName}  ·  ${themeNames.length} palettes`,
+      tone: "dim",
+    },
+    {
+      text: "tip: type browse for the page view · Tab completes · tour for a walkthrough",
+      tone: "accent",
+    },
+    { text: "" },
+  ];
 }
 
-function TerminalInner({
-  blogs,
-  announcements,
-  boot = { mode: "home" },
-  onOpenBrowse,
-}: TerminalInnerProps) {
+function TerminalInner({ blogs, announcements }: TerminalAppProps) {
   const { theme, activeTheme, setTheme, previewTheme, cancelPreview, randomTheme, resetTheme } =
     useTheme();
   const { toast } = useToast();
@@ -224,7 +210,7 @@ function TerminalInner({
   // SSR the boot banner so LCP is real content (not an empty log).
   // Name uses DEFAULT_THEME for SSR/hydrate match; colors come from CSS/boot script.
   const [lines, setLines] = useState<OutEntry[]>(() =>
-    materialize(buildBootLines(boot, blogs, DEFAULT_THEME), 0),
+    materialize(buildBootLines(blogs, DEFAULT_THEME), 0),
   );
   /** Runtime batches continue from here; boot ids are 0..lines.length-1. */
   const nextLineId = useRef(lines.length);
@@ -620,7 +606,7 @@ function TerminalInner({
       const key = (cmd ?? "").toLowerCase();
       if (key === "browse") {
         haptics.nav();
-        onOpenBrowse();
+        openPage();
         return;
       }
 
@@ -663,7 +649,6 @@ function TerminalInner({
       closeMenu,
       focusFirstOption,
       focusPrompt,
-      onOpenBrowse,
       push,
       randomTheme,
       resetTheme,
@@ -868,10 +853,10 @@ function TerminalInner({
             <button
               type="button"
               className="ragab-settings-btn"
-              aria-label="Exit terminal — open browse mode"
+              aria-label="Exit terminal — open the page view"
               onClick={(e) => {
                 e.stopPropagation();
-                onOpenBrowse();
+                openPage();
               }}
             >
               browse
@@ -1064,44 +1049,11 @@ function TerminalInner({
 }
 
 export function TerminalApp(props: TerminalAppProps) {
-  const boot = props.boot ?? { mode: "home" as const };
-  const forceTerminal = boot.mode !== "home";
-  // null until layout: avoid painting the wrong mode before localStorage.
-  const [mode, setMode] = useState<UiMode | null>(forceTerminal ? "terminal" : null);
-
-  useLayoutEffect(() => {
-    if (forceTerminal) {
-      setMode("terminal");
-      return;
-    }
-    setMode(loadUiMode());
-  }, [forceTerminal]);
-
-  const setUiMode = useCallback((next: UiMode) => {
-    persistUiMode(next);
-    setMode(next);
-    announce(next === "browse" ? "Browse mode" : "Terminal mode");
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (next === "browse") {
-          focusEl(document.getElementById("browse-name"));
-          return;
-        }
-        if (isCoarseOrNarrow()) return;
-        focusEl(document.querySelector<HTMLInputElement>(".ragab-input"));
-      });
-    });
-  }, []);
-
   return (
     <ThemeProvider>
       <ToastProvider>
-        <div className="ragab-shell-stage" data-ui-mode={mode ?? undefined}>
-          {mode === null ? null : mode === "browse" ? (
-            <BrowseApp blogs={props.blogs} onOpenTerminal={() => setUiMode("terminal")} />
-          ) : (
-            <TerminalInner {...props} boot={boot} onOpenBrowse={() => setUiMode("browse")} />
-          )}
+        <div className="ragab-shell-stage">
+          <TerminalInner {...props} />
         </div>
       </ToastProvider>
     </ThemeProvider>
@@ -1300,7 +1252,7 @@ function tourLines(): Draft[] {
   const steps: { label: string; desc: string; cmd: string }[] = [
     { label: "whoami", desc: "who i am — role, bio, work history", cmd: "whoami" },
     { label: "projects", desc: "selected work — ai tooling, web, rust", cmd: "projects" },
-    { label: "tools", desc: "the daily toolchain — nvim, pi, herdr, ghostty", cmd: "tools" },
+    { label: "tools", desc: "the daily toolchain — nvim, pi, rex", cmd: "tools" },
     { label: "blogs", desc: "writing on ai + web", cmd: "blogs" },
     {
       label: "theme list",

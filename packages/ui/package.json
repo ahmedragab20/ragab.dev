@@ -12,6 +12,15 @@
       "types": "./src/prose/TerminalProse.tsx",
       "default": "./src/prose/TerminalProse.tsx"
     },
+    "./page": {
+      "types": "./src/page/index.ts",
+      "default": "./src/page/index.ts"
+    },
+    "./bind-slips": {
+      "types": "./src/page/bind-slips.ts",
+      "default": "./src/page/bind-slips.ts"
+    },
+    "./page.css": "./src/page/page.css",
     "./styles.css": "./src/styles.css"
   },
   "scripts": {

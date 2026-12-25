@@ -1,0 +1,91 @@
+---
+import "@ragab/themes/css";
+import "../styles/global.css";
+import SeoHead from "../components/SeoHead.astro";
+import type { SeoMeta } from "../lib/seo";
+
+type Props = SeoMeta;
+---
+
+<!doctype html>
+<html lang="en" data-theme="rose-pine">
+  <head>
+    {/*
+      MUST run before CSS paints. Sets data-theme so [data-theme="…"] rules
+      from tokens.css apply on first paint (no rose-pine flash).
+    */}
+    <script is:inline>
+      (function () {
+        try {
+          var root = document.documentElement;
+          // Theme → data-theme + optional cached CSS vars (no FOUC)
+          var t = localStorage.getItem("ragab.dev.theme");
+          if (t) {
+            root.dataset.theme = t;
+            var raw = localStorage.getItem("ragab.dev.theme.vars");
+            if (raw) {
+              var vars = JSON.parse(raw);
+              for (var k in vars) {
+                if (Object.prototype.hasOwnProperty.call(vars, k)) {
+                  root.style.setProperty(k, vars[k]);
+                }
+              }
+            }
+          }
+          // Settings flags for pre-React DOM tweaks
+          var sraw = localStorage.getItem("ragab.dev.settings");
+          if (sraw) {
+            var s = JSON.parse(sraw);
+            root.dataset.vim = s.vim ? "1" : "0";
+            root.dataset.suggest = s.suggest === false ? "0" : "1";
+            root.dataset.autocopy = s.autoCopy === false ? "0" : "1";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <SeoHead {...Astro.props} themeColor="#191724" colorScheme="dark light" />
+
+    {/* JetBrains Mono — primary UI font (self-hosted, no Google CDN) */}
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style is:inline>
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/jetbrains-mono-regular.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("/fonts/jetbrains-mono-medium.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("/fonts/jetbrains-mono-semibold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("/fonts/jetbrains-mono-bold.woff2") format("woff2");
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <slot />
+  </body>
+</html>

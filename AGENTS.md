@@ -2,7 +2,7 @@
 
 ## Repo map
 
-- `apps/web` — Astro + React terminal site (Cloudflare)
+- `apps/web` — Astro site (Cloudflare): the home page and blog, plus the React terminal at `/terminal`
 - `apps/api` — Hono worker
 - `packages/ui` — design system + Storybook
 - `packages/themes` — palettes / CSS tokens
@@ -21,10 +21,15 @@ pnpm --filter @ragab/web build
 
 ## Conventions
 
-- Terminal is the primary UX (classic shell, not multi-page chrome)
+- The home page and blog are the primary UX: static Astro, no React in the browser
+- The terminal lives at `/terminal` (classic shell, one screen)
+- Struck-through words on the home page are `<Slip>`; every sentence must still read right with them taken out
+- The founders' link stays hidden until `founders` is set in `apps/web/src/data/site.ts`
 - Content lives in `apps/web/src/content/{blog,announcements}` as MD/MDX
 - New visual UI goes through `@ragab/ui` + a Storybook story
-- Themes only via `@ragab/themes` tokens — no hard-coded palette hex in components
+- Colours only via `@ragab/themes` tokens — no hard-coded palette hex in components. The terminal uses the palettes, the
+  page uses `page.css`
 - **No CSS gradients** (linear/radial/conic/repeating) — flat fills only
-- **No border-radius** on chrome (1px borders, square TUI)
+- **No border-radius** on chrome (1px borders in the terminal, square everywhere). The gx-ui dialog samples keep that
+  system's own round corners
 - oxlint + oxfmt only (no eslint/prettier)

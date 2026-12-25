@@ -39,6 +39,8 @@ export const SiteConfigSchema = z.object({
   status: z.string(),
   bio: z.array(z.string()),
   stack: z.array(z.string()),
+  /** Address of the site for founders. The home page links to it once it's set. */
+  founders: z.string().url().optional(),
   contact: z.object({
     email: z.string(),
     github: z.string().optional(),

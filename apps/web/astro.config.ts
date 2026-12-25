@@ -14,6 +14,8 @@ export default defineConfig({
     imageService: "compile",
   }),
   integrations: [react(), mdx(), sitemap()],
+  // Blog pages are light; the terminal highlights its own code
+  markdown: { shikiConfig: { theme: "github-light" } },
   vite: {
     resolve: {
       // React 19's server.browser build needs MessageChannel (unavailable on workerd).

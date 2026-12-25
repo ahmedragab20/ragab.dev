@@ -1,45 +1,50 @@
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import type { ContentItem } from "../components/TerminalApp";
 
-export async function loadTerminalContent(): Promise<{
-  blogs: ContentItem[];
-  announcements: ContentItem[];
-}> {
-  const blogEntries = (await getCollection("blog"))
+/** Published posts, newest first. */
+export async function publishedPosts(): Promise<CollectionEntry<"blog">[]> {
+  return (await getCollection("blog"))
     .filter((e) => !e.data.draft)
     .toSorted((a, b) => b.data.date.localeCompare(a.data.date));
+}
 
-  const announcementEntries = (await getCollection("announcements"))
-    .filter((e) => !e.data.draft)
-    .toSorted((a, b) => b.data.date.localeCompare(a.data.date));
-
-  const blogs = blogEntries.map((entry) => ({
-    slug: entry.id.replace(/\.(md|mdx)$/, ""),
+export function toPost(entry: CollectionEntry<"blog">) {
+  const slug = entry.id.replace(/\.(md|mdx)$/, "");
+  return {
+    slug,
+    href: `/blog/${slug}`,
     title: entry.data.title,
     date: entry.data.date,
     updated: entry.data.updated,
     excerpt: entry.data.excerpt ?? entry.data.description,
     tags: entry.data.tags ?? [],
-    body: entry.body ?? "",
-  }));
+  };
+}
 
-  const announcements = announcementEntries.map((entry) => ({
-    slug: entry.id.replace(/\.(md|mdx)$/, ""),
-    title: entry.data.title,
-    date: entry.data.date,
-    pinned: entry.data.pinned ?? false,
-    body: entry.body ?? "",
-  }));
+/** Post metadata, no bodies. */
+export async function loadPostList() {
+  return (await publishedPosts()).map(toPost);
+}
+
+/** Everything the terminal can print, bodies included. */
+export async function loadTerminalContent(): Promise<{
+  blogs: ContentItem[];
+  announcements: ContentItem[];
+}> {
+  const blogs = (await publishedPosts()).map((entry) =>
+    Object.assign(toPost(entry), { body: entry.body ?? "" }),
+  );
+
+  const announcements = (await getCollection("announcements"))
+    .filter((e) => !e.data.draft)
+    .toSorted((a, b) => b.data.date.localeCompare(a.data.date))
+    .map((entry) => ({
+      slug: entry.id.replace(/\.(md|mdx)$/, ""),
+      title: entry.data.title,
+      date: entry.data.date,
+      pinned: entry.data.pinned ?? false,
+      body: entry.body ?? "",
+    }));
 
   return { blogs, announcements };
-}
-
-/** Drop MD bodies so island props stay small (list/meta only). */
-export function withoutBodies(items: ContentItem[]): ContentItem[] {
-  return items.map(({ body: _body, ...meta }) => meta);
-}
-
-/** Keep a single post body (boot mode) — strip the rest. */
-export function withOnlyBody(items: ContentItem[], slug: string): ContentItem[] {
-  return items.map((item) => (item.slug === slug ? item : { ...item, body: undefined }));
 }

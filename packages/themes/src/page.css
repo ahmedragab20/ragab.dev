@@ -1,0 +1,35 @@
+/**
+ * Tokens for the page surface (home + blog), used with data-theme="out-loud".
+ *
+ * Same token names as the terminal palettes, so prose and shared parts work on
+ * both. It isn't in palettes.ts on purpose: the page has one look, and the
+ * terminal's theme picker stays about terminals.
+ */
+[data-theme="out-loud"] {
+  --bg: #cbdfe6;
+  --panel: #ffffff;
+  --fg: #0d1a1f;
+  --dim: #4b6f78;
+  --muted: #34505a;
+  --bright: #0d1a1f;
+  --accent: #0a5960;
+  --on-accent: #ffffff;
+  --border: #0d1a1f;
+  --font-page: "Readex Pro", system-ui, sans-serif;
+
+  /* The sawt mark's own ink */
+  --sawt-ink: #161616;
+
+  /* gx-ui's own look, for the dialog samples only */
+  --gx-panel: #ffffff;
+  --gx-ink: #1f1c28;
+  --gx-soft: #55515f;
+  --gx-line: #e4e2ea;
+  --gx-control-line: #cfccd6;
+  --gx-danger: #b32441;
+  --gx-danger-line: #8f1c34;
+  --gx-danger-wash: #fdeaea;
+  --gx-on-danger: #ffffff;
+  --gx-shadow: rgba(31, 28, 40, 0.14);
+  --gx-font: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}

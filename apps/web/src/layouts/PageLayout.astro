@@ -1,0 +1,67 @@
+---
+import "@ragab/ui/page.css";
+import { PageFooter, PageHeader } from "@ragab/ui/page";
+import SeoHead from "../components/SeoHead.astro";
+import { site } from "../data/site";
+import { externalHref, type SeoMeta } from "../lib/seo";
+
+type Props = SeoMeta;
+
+const { github, twitter, linkedin, email } = site.contact;
+
+const headerLinks = [
+  { label: "Tools", href: "/#sawt" },
+  { label: "Work", href: "/#work" },
+  { label: "Writing", href: "/#writing" },
+  ...(github ? [{ label: "GitHub", href: externalHref(github) }] : []),
+];
+
+const footerLinks = [
+  { label: "Email me", href: `mailto:${email}` },
+  ...(twitter ? [{ label: "X", href: externalHref(twitter) }] : []),
+  ...(linkedin ? [{ label: "LinkedIn", href: externalHref(linkedin) }] : []),
+  { label: "Terminal", href: "/terminal" },
+];
+---
+
+<!doctype html>
+<html lang="en" data-theme="out-loud">
+  <head>
+    <SeoHead {...Astro.props} themeColor="#cbdfe6" colorScheme="light" />
+    <link
+      rel="preload"
+      href="/fonts/readex-pro-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {/* Self-hosted, no Google CDN. Browsers only fetch the files a page uses. */}
+    <style is:inline>
+      @font-face {
+        font-family: "Readex Pro";
+        font-weight: 160 700;
+        font-display: swap;
+        src: url("/fonts/readex-pro-latin.woff2") format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+          U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Readex Pro";
+        font-weight: 160 700;
+        font-display: swap;
+        src: url("/fonts/readex-pro-arabic.woff2") format("woff2");
+        unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+      }
+    </style>
+    <slot name="head" />
+  </head>
+  <body class="ragab-page">
+    <a class="ragab-page__skip" href="#content">Skip to content</a>
+    <PageHeader links={headerLinks} />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <PageFooter title="Your turn to talk." links={footerLinks} />
+  </body>
+</html>

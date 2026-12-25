@@ -1,87 +1,45 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { TerminalApp } from "../../components/TerminalApp";
-import {
-  loadTerminalContent,
-  withOnlyBody,
-  withoutBodies,
-} from "../../lib/content";
-import { blogPostingLd } from "../../lib/seo";
+import { Callout, Embed, YouTube } from "@ragab/ui";
+import { formatPostDate } from "@ragab/ui/page";
+import { render } from "astro:content";
 import { site } from "../../data/site";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { publishedPosts, toPost } from "../../lib/content";
+import { blogPostingLd } from "../../lib/seo";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const { blogs } = await loadTerminalContent();
-  return blogs.map((post) => ({
-    params: { slug: post.slug },
-    props: {
-      slug: post.slug,
-      title: post.title,
-      excerpt: post.excerpt,
-      date: post.date,
-      updated: post.updated,
-      tags: post.tags,
-      body: post.body ?? "",
-    },
-  }));
+  const entries = await publishedPosts();
+  return entries.map((entry) => ({ params: { slug: toPost(entry).slug }, props: { entry } }));
 }
 
-const { slug, title, excerpt, date, updated, tags, body } = Astro.props;
-const { blogs, announcements } = await loadTerminalContent();
-// Only this post carries a body into the island
-const leanBlogs = withOnlyBody(blogs, slug);
-const leanAnnouncements = withoutBodies(announcements);
-const postMeta = { slug, title: title ?? slug, date, updated, excerpt, tags };
+const { entry } = Astro.props;
+const post = toPost(entry);
+const { Content } = await render(entry);
 ---
 
-<BaseLayout
-  title={`${title ?? slug} — Ahmed Ragab`}
-  description={excerpt ?? "Blog post"}
-  path={`/blog/${slug}`}
+<PageLayout
+  title={`${post.title} — ${site.name}`}
+  description={post.excerpt ?? "Blog post"}
+  path={post.href}
   ogType="article"
-  article={{ published: date, modified: updated, tags, section: tags?.[0] }}
-  jsonLd={blogPostingLd(postMeta, site)}
+  article={{
+    published: post.date,
+    modified: post.updated,
+    tags: post.tags,
+    section: post.tags?.[0],
+  }}
+  jsonLd={blogPostingLd(post, site)}
 >
-  <main id="content" style="height: 100%">
-    <TerminalApp
-      client:idle={{ timeout: 200 }}
-      blogs={leanBlogs}
-      announcements={leanAnnouncements}
-      boot={{ mode: "blog", slug }}
-    />
-  </main>
-</BaseLayout>
-
-{
-  /* Crawlable article for SEO / no-JS */
-}
-{
-  body && (
-    <article class="sr-only">
-      <h1>{title}</h1>
-      <time datetime={date}>{date}</time>
-      {excerpt ? <p>{excerpt}</p> : null}
-      <pre>{body}</pre>
-      <p>
-        <a href="/blog">All posts</a>
-        {" · "}
-        <a href="/">Home</a>
-      </p>
-    </article>
-  )
-}
-
-<style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-</style>
+  <article class="ragab-page__wrap ragab-writing">
+    <h1 class="ragab-page__title">{post.title}</h1>
+    <p class="ragab-post__meta">
+      <time datetime={post.date}>{formatPostDate(post.date)}</time>
+    </p>
+    <div class="ragab-post__body">
+      <Content components={{ Callout, Embed, YouTube }} />
+    </div>
+    <p class="ragab-body ragab-body--link"><a href="/blog">All posts</a></p>
+  </article>
+</PageLayout>

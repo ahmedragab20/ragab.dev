@@ -25,46 +25,60 @@ export const site: SiteConfig = {
   },
   experience: [
     {
-      role: "Fullstack Engineer",
+      role: "Full-stack engineer",
       org: "Foodics Pay",
-      period: "2024 — now",
-      note: "FinTech. Resturnats management. Financial services. Fullstack",
+      period: "2024 to now",
+      note: "Payments, restaurant management and financial services.",
     },
     {
-      role: "Senior Frontend Engineer",
+      role: "Senior frontend engineer",
       org: "BuildScan",
-      note: "digitising construction workflows",
+      note: "Moving construction workflows off paper.",
     },
     {
-      role: "Frontend Engineer",
+      role: "Frontend engineer",
       org: "Abwaab",
-      note: "ed-tech platform for MENA students",
+      note: "An ed-tech platform for students across MENA.",
     },
     {
-      role: "Senior Frontend Developer",
+      role: "Senior frontend developer",
       org: "Jetorder",
-      note: "e-commerce ordering experiences",
+      note: "Online ordering for shops.",
     },
   ],
   projects: [
     {
+      name: "sawt",
+      description:
+        "Open source Mac dictation app. Hold Option, talk, and it types what you meant. Nine speech models, all running on your Mac.",
+      url: "https://github.com/ahmedragab20/sawt",
+      tech: ["swift", "rust", "macos", "speech"],
+    },
+    {
+      name: "gx-ui",
+      description:
+        "A client's design system and UI library, built in full: 89 components, Arabic and English, light and dark. Closed source, open to try.",
+      url: "https://gx-ui.ragab.dev",
+      tech: ["react", "react aria", "stylex", "rtl"],
+    },
+    {
       name: "roto",
       description:
-        "Native, local-only macOS menu bar agent — window layout, focus, app hotkeys, clipboard history, emoji picker. Swift/AppKit, ~5 MB, no Electron.",
+        "Native, local-only macOS menu bar agent — window layout, focus, app hotkeys, clipboard history, emoji picker. Swift/AppKit, ~10 MB, no Electron.",
       url: "https://github.com/ahmedragab20/roto",
       tech: ["swift", "appkit", "macos", "native"],
     },
     {
       name: "diffing",
       description:
-        "Local-first code review + planning tool — human ↔ AI realtime. Web UI, inline comments, plan review, MCP server (37 tools), Rust TUI.",
+        "Local-first code review + planning tool — human ↔ AI realtime. Web UI, inline comments, plan review, MCP server (55 tools), Rust TUI.",
       url: "https://github.com/ahmedragab20/diffing",
       tech: ["typescript", "rust", "node", "mcp", "cli"],
     },
     {
       name: "ragab.dev",
       description:
-        "This site — terminal-first personal site. Astro + React islands, 66-palette token theme engine, Cloudflare edge.",
+        "This site — a page you can read out loud, with the terminal still at /terminal. Astro + React islands, 66-palette token theme engine, Cloudflare edge.",
       url: "https://ragab.dev",
       tech: ["astro", "react", "cloudflare"],
     },
@@ -90,19 +104,11 @@ export const site: SiteConfig = {
       url: "https://www.apple.com/macos/",
     },
     {
-      name: "ghostty",
+      name: "Rex",
       category: "terminal",
-      tagline: "fast, feature-rich terminal emulator — platform-native UI, GPU acceleration",
-      url: "https://github.com/ghostty-org/ghostty",
-      tech: ["zig", "gpu", "macos"],
-    },
-    {
-      name: "herdr",
-      category: "multiplexer",
-      tagline: "terminal multiplexer — workspaces, tabs, split panes, spawn agents",
-      url: "https://github.com/ahmedragab20/herdr",
-      tech: ["cli", "tui", "terminal"],
-      note: ["dotfiles: keybindings, theme, prefix actions"],
+      tagline: "terminal with a multiplexer built in — sessions keep running after you close it",
+      url: "https://www.superlogical.com/rex/download",
+      tech: ["macos", "libghostty", "terminal"],
     },
     {
       name: "neovim",
@@ -122,7 +128,7 @@ export const site: SiteConfig = {
         "plan   · implementation plans get human approval before any code",
         "review · every change set opens a review UI with inline comments",
         "finish · human handoff → agent applies the requested edits",
-        "mcp    · 37-tool diffing server — the review loop is core, not an add-on",
+        "mcp    · 55-tool diffing server — the review loop is core, not an add-on",
       ],
     },
   ],

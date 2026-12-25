@@ -9,6 +9,7 @@
       "default": "./src/index.ts"
     },
     "./css": "./src/tokens.css",
+    "./page.css": "./src/page.css",
     "./palettes": {
       "types": "./src/palettes.ts",
       "default": "./src/palettes.ts"
