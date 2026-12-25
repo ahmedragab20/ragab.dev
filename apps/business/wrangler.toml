@@ -1,0 +1,4 @@
+# Cloudflare Pages config for @ragab/business (static files, no Functions)
+name = "ragab-business"
+compatibility_date = "2025-07-01"
+pages_build_output_dir = "dist"

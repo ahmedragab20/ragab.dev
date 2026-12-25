@@ -5,6 +5,7 @@ Production target: **ragab.dev**
 | App | Cloudflare product | Project / worker name |
 | --- | --- | --- |
 | `apps/web` (Astro) | **Pages** | `ragab-web` |
+| `apps/business` (Astro, static) | **Pages** | `ragab-business`, on business.ragab.dev |
 | `apps/api` (Hono) | **Workers** | `ragab-api` |
 
 CI: GitHub Actions  

@@ -4,6 +4,7 @@
 
 - `apps/web` — Astro site (Cloudflare): the home page and blog, plus the React terminal at `/terminal`
 - `apps/api` — Hono worker
+- `apps/business` — business.ragab.dev, one static Astro page for founders
 - `packages/ui` — design system + Storybook
 - `packages/themes` — palettes / CSS tokens
 - `packages/content-schema` — Zod content types
@@ -33,3 +34,5 @@ pnpm --filter @ragab/web build
 - **No border-radius** on chrome (1px borders in the terminal, square everywhere). The gx-ui dialog samples keep that
   system's own round corners
 - oxlint + oxfmt only (no eslint/prettier)
+- `apps/business` is a separate product with its own look, so the `@ragab/ui`, `@ragab/themes` and border-radius rules
+  don't apply there. The gradient rule does

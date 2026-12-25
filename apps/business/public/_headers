@@ -1,0 +1,11 @@
+/*
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Only business.ragab.dev should show up in search, not the copy on Cloudflare's own address.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

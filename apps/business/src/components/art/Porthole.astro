@@ -1,0 +1,94 @@
+---
+// One view through a porthole for each part of the monthly work.
+interface Props {
+  name: "fix" | "safe" | "room" | "build";
+}
+
+const { name } = Astro.props;
+---
+
+{name === "fix" && (
+  <svg class="port" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="98" fill="#ffc629" />
+    <circle cx="100" cy="100" r="80" fill="#f7b8b5" />
+    <path d="M22 84h156c3 11 3 21 0 32H22c-3-11-3-21 0-32z" fill="#0f5873" />
+    <path d="M22 84h156l1 8H21z" fill="#3b8aa3" />
+    <path d="M82 72h36v56H82z" fill="#cf2735" />
+    <path d="M106 72h12v56h-12z" fill="#a01824" />
+    <circle cx="94" cy="82" r="4" fill="#ffffff" />
+    <circle cx="94" cy="118" r="4" fill="#ffffff" />
+    <path d="M100 140c7 10 9 14 9 18a9 9 0 0 1-18 0c0-4 2-8 9-18z" fill="#0f5873" />
+  </svg>
+)}
+{name === "safe" && (
+  <svg class="port" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="98" fill="#ffc629" />
+    <circle cx="100" cy="100" r="80" fill="#0f5873" />
+    <path d="M62 46h76a12 12 0 0 1 12 12v84a12 12 0 0 1-12 12H62a12 12 0 0 1-12-12V58a12 12 0 0 1 12-12z" fill="#ffffff" />
+    <path d="M126 46h12a12 12 0 0 1 12 12v84a12 12 0 0 1-12 12h-12z" fill="#e8d3d0" />
+    <circle cx="100" cy="100" r="26" fill="none" stroke="#cf2735" stroke-width="9" />
+    <path d="M100 72v56M72 100h56" stroke="#cf2735" stroke-width="7" />
+    <circle cx="100" cy="100" r="8" fill="#0b2a3f" />
+    <g fill="#0b2a3f">
+      <circle cx="62" cy="58" r="4" />
+      <circle cx="138" cy="58" r="4" />
+      <circle cx="62" cy="142" r="4" />
+      <circle cx="138" cy="142" r="4" />
+    </g>
+  </svg>
+)}
+{name === "room" && (
+  <svg class="port" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <clipPath id="ph3">
+        <circle cx="100" cy="100" r="80" />
+      </clipPath>
+    </defs>
+    <circle cx="100" cy="100" r="98" fill="#ffc629" />
+    <circle cx="100" cy="100" r="80" fill="#ffe0d2" />
+    <g clip-path="url(#ph3)">
+      <g fill="#f0928e">
+        <circle cx="58" cy="76" r="12" />
+        <path d="M38 118c0-34 40-34 40 0z" />
+        <circle cx="100" cy="68" r="12" />
+        <path d="M80 110c0-34 40-34 40 0z" />
+        <circle cx="142" cy="76" r="12" />
+        <path d="M122 118c0-34 40-34 40 0z" />
+      </g>
+      <g fill="#0f5873">
+        <circle cx="40" cy="108" r="14" />
+        <path d="M16 160c0-44 48-44 48 0z" />
+        <circle cx="120" cy="104" r="14" />
+        <path d="M96 158c0-46 48-46 48 0z" />
+      </g>
+      <g fill="#cf2735">
+        <circle cx="80" cy="122" r="16" />
+        <path d="M52 190c0-60 56-60 56 0z" />
+        <circle cx="156" cy="124" r="16" />
+        <path d="M128 190c0-60 56-60 56 0z" />
+      </g>
+    </g>
+  </svg>
+)}
+{name === "build" && (
+  <svg class="port" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <clipPath id="ph4">
+        <circle cx="100" cy="100" r="80" />
+      </clipPath>
+    </defs>
+    <circle cx="100" cy="100" r="98" fill="#ffc629" />
+    <circle cx="100" cy="100" r="80" fill="#f7b8b5" />
+    <g clip-path="url(#ph4)">
+      <path d="M20 128h160v60H20z" fill="#0b2a3f" />
+      <path d="M20 128h160v7H20z" fill="#ffffff" />
+      <path d="M40 104h52v24H40z" fill="#ffffff" />
+      <path d="M54 44h9v84h-9z" fill="#cf2735" />
+      <path d="M44 44h104v8H44z" fill="#cf2735" />
+      <path d="M130 52h3v22h-3z" fill="#0b2a3f" />
+      <path d="M108 74h48v26h-48z" fill="#ffc629" />
+      <path d="M140 74h16v26h-16z" fill="#e39a12" />
+      <path d="M116 81h10v10h-10z" fill="#0f5873" />
+    </g>
+  </svg>
+)}

@@ -1,0 +1,292 @@
+---
+import Bottle from "../components/art/Bottle.astro";
+import Flag from "../components/art/Flag.astro";
+import Porthole from "../components/art/Porthole.astro";
+import Ship from "../components/art/Ship.astro";
+import Sprites from "../components/art/Sprites.astro";
+import Walker from "../components/art/Walker.astro";
+import Wave from "../components/art/Wave.astro";
+import Scene from "../components/Scene.astro";
+import { problems } from "../data/problems";
+import { emailLink, site } from "../data/site";
+import Page from "../layouts/Page.astro";
+
+const rooms = [
+  { name: "Code", question: "Can someone new work on it without breaking it?" },
+  { name: "Security", question: "Could a stranger get in, or get your data out?" },
+  { name: "Speed", question: "How long do your customers wait?" },
+  { name: "Deployment", question: "Do updates go out safely, and can you undo one?" },
+];
+
+const monthly = [
+  {
+    view: "fix",
+    name: "Fix what breaks",
+    text: "I find the cause and fix that, not only what you can see.",
+  },
+  {
+    view: "safe",
+    name: "Keep it safe",
+    text: "I look after logins, payments and customer data, and keep the software up to date.",
+  },
+  {
+    view: "room",
+    name: "Make room for more people",
+    text: "I find what slows down when you’re busy and put it right.",
+  },
+  {
+    view: "build",
+    name: "Build what’s next",
+    text: "I plan new features with you and build them while the product keeps running.",
+  },
+] as const;
+
+const crews = [
+  {
+    flag: "foodics",
+    name: "Foodics",
+    text: "Full-stack engineer on the core payments team. I also lead the main design system.",
+  },
+  {
+    flag: "moasherat",
+    name: "Moasherat",
+    text: "I lead the web work on their survey platform. It keeps people’s answers even when there’s no signal.",
+  },
+  { flag: "gahwajix", name: "Gahwajix", text: "I lead development." },
+  {
+    flag: "abwaab",
+    name: "Abwaab",
+    text: "A learning platform with over 2 million users. I built its payments and subscriptions.",
+  },
+  { flag: "buildscan", name: "BuildScan", text: "I moved two older apps to a newer setup." },
+] as const;
+
+const questions = [
+  {
+    ask: "I can’t code. Is that a problem?",
+    answer: "No. Tell me what you need in your own words. I’ll answer the same way.",
+  },
+  {
+    ask: "Will you know our setup?",
+    answer: "I work with any technology. I start from your product as it is today.",
+  },
+  {
+    ask: "What does it cost?",
+    answer: "It depends on your product and the hours you need. Ask me and I’ll give you the price.",
+  },
+];
+---
+
+<Page>
+  <Sprites />
+
+  <header id="top" class="hero">
+    <nav aria-label="Main">
+      <a class="name" href="#top">{site.name}</a>
+      <div class="links">
+        <a class="link" href="#wrong">Problems</a>
+        <a class="link" href="#start">How it starts</a>
+        <a class="link" href="#work">Work</a>
+        <a class="btn small" href="#write">Email me</a>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <h1>You steer.<br />I keep the engine running.</h1>
+      <p>
+        Your product is live and people depend on it. I’m the senior engineer who looks after it: I
+        fix what breaks, keep it safe, and build what comes next.
+      </p>
+      <a class="btn" href="#wrong">What’s gone wrong on yours?</a>
+    </div>
+    <Ship />
+  </header>
+
+  <main>
+    <section id="wrong" class="deep">
+      <div class="bubs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <h2 id="pick">What’s gone wrong on board? Pick the one that sounds like you.</h2>
+        <div class="tabs" role="radiogroup" aria-labelledby="pick">
+          {
+            problems.map((p, i) => (
+              <label class="tab">
+                <input type="radio" name="problem" id={`pick-${p.id}`} checked={i === 0} />
+                <span>{p.name}</span>
+              </label>
+            ))
+          }
+        </div>
+        {
+          problems.map((p) => (
+            <div class="look" data-problem={p.id}>
+              <div>
+                <p class="say">“{p.quote}”</p>
+                <button type="button" class="call" hidden>
+                  Call the engineer
+                </button>
+              </div>
+              <div class="frame">
+                <div
+                  class="pic"
+                  role="img"
+                  aria-label={p.before}
+                  data-before={p.before}
+                  data-after={p.after}
+                >
+                  <Scene id={p.id} />
+                </div>
+                <div role="status">
+                  <span class="stamp" hidden>
+                    {p.stamp}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="answers">
+      {
+        problems.map((p) => (
+          <div class="wrap" data-problem={p.id}>
+            <div class="three">
+              <div class="ans">
+                <h3>What’s usually behind it</h3>
+                <p>{p.behind}</p>
+              </div>
+              <div class="ans">
+                <h3>What I’d do first</h3>
+                <p>{p.first}</p>
+              </div>
+              <div class="ans">
+                <h3>Why you can trust me with it</h3>
+                <p>{p.proof}</p>
+              </div>
+            </div>
+            <div class="ask">
+              <!--email_off--><a class="btn big" href={emailLink(p.quote)}>That’s us. Email Ahmed</a><!--/email_off-->
+              <span>It opens an email with this problem already written in it.</span>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <div class="intro">
+          <h2>First I walk the whole ship, end to end</h2>
+          <p>
+            Before I change anything, I review four things and tell you what I found in plain words.
+            Any technology is fine.
+          </p>
+        </div>
+        <div class="tour">
+          <div class="walk" aria-hidden="true">
+            <div class="walker"><Walker /></div>
+          </div>
+          <div class="plan">
+            {
+              rooms.map((room) => (
+                <div class="room">
+                  <span class="chk" aria-hidden="true">
+                    Checked
+                  </span>
+                  <h3>{room.name}</h3>
+                  <p>{room.question}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <h2 class="stay">Then I stay on board, for the hours we agree each month</h2>
+        <div class="ports">
+          {
+            monthly.map((part) => (
+              <div>
+                <Porthole name={part.view} />
+                <h3>{part.name}</h3>
+                <p>{part.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="crews">
+          {
+            crews.map((crew) => (
+              <div class="crew">
+                <Flag name={crew.flag} />
+                <div>
+                  <h3>{crew.name}</h3>
+                  <p>{crew.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <div class="score">
+          <div class="slam">100%<br />Job Success</div>
+          <div>
+            <h2>That’s my score on Upwork, with 5-star reviews from clients</h2>
+            <p>
+              The flags are the ones ships use to spell letters. Each is the first letter of a crew
+              I’ve worked with.
+            </p>
+            <p>
+              I also share my own work: a design system at <a href="https://gx-ui.ragab.dev"
+                >gx-ui.ragab.dev</a
+              >, and the open source tools diffing, sawt and roto on <a href="https://ragab.dev"
+                >ragab.dev</a
+              >.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="questions">
+      <div class="wrap three">
+        {
+          questions.map((q) => (
+            <div>
+              <h3>{q.ask}</h3>
+              <p>{q.answer}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer id="write">
+    <div class="wrap last">
+      <div>
+        <h2>How is your product running today?</h2>
+        <p>
+          If you got an email from me, just reply to it. It’s signed ragab.dev, and that’s me. Or
+          start a new one here.
+        </p>
+        <!--email_off--><a class="btn big" href={emailLink()}>Email me</a><!--/email_off-->
+      </div>
+      <div class="adrift"><Bottle /></div>
+    </div>
+    <Wave />
+    <div class="sea">
+      <div class="wrap">
+        <span>Ahmed Ragab, software engineer, Egypt</span>
+        <span>My technical site is <a href="https://ragab.dev">ragab.dev</a></span>
+      </div>
+    </div>
+  </footer>
+</Page>
+
+<script>
+  import "../scripts/fix";
+</script>

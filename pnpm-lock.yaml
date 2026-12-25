@@ -36,6 +36,28 @@ importers:
         specifier: ^4.28.1
         version: 4.118.0(@cloudflare/workers-types@4.20260702.1)
 
+  apps/business:
+    dependencies:
+      '@fontsource-variable/jost':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/sofia-sans-condensed':
+        specifier: ^5.3.1
+        version: 5.3.1
+      astro:
+        specifier: ^5.13.2
+        version: 5.18.2(@types/node@24.13.3)(lightningcss@1.33.0)(rollup@4.62.3)(typescript@5.9.3)(yaml@2.9.0)
+    devDependencies:
+      '@astrojs/check':
+        specifier: ^0.9.4
+        version: 0.9.10(prettier@3.9.6)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+      wrangler:
+        specifier: ^4.28.1
+        version: 4.118.0(@cloudflare/workers-types@4.20260702.1)
+
   apps/web:
     dependencies:
       '@astrojs/cloudflare':
@@ -1083,6 +1105,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/jost@5.3.1':
+    resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
+
+  '@fontsource/sofia-sans-condensed@5.3.1':
+    resolution: {integrity: sha512-RES5SO4NsyBnTFZXfVPY8UlOEsKF03xVO2nJbfTcNgS4I5XFxFDS7jjK1+B9R04bUg6YP5GJDB4e8J4bloWUUQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -5019,6 +5047,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.1':
     optional: true
+
+  '@fontsource-variable/jost@5.3.1': {}
+
+  '@fontsource/sofia-sans-condensed@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

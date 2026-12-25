@@ -1,0 +1,25 @@
+---
+import type { Problem } from "../data/problems";
+import Leaking from "./scenes/Leaking.astro";
+import Lost from "./scenes/Lost.astro";
+import Risky from "./scenes/Risky.astro";
+import Slow from "./scenes/Slow.astro";
+import Unbuilt from "./scenes/Unbuilt.astro";
+import Unsafe from "./scenes/Unsafe.astro";
+
+interface Props {
+  id: Problem["id"];
+}
+
+const scenes = {
+  lost: Lost,
+  slow: Slow,
+  unsafe: Unsafe,
+  leaking: Leaking,
+  risky: Risky,
+  unbuilt: Unbuilt,
+};
+const Drawing = scenes[Astro.props.id];
+---
+
+<Drawing />
