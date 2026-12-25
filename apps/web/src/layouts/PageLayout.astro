@@ -3,65 +3,77 @@ import "@ragab/ui/page.css";
 import { PageFooter, PageHeader } from "@ragab/ui/page";
 import SeoHead from "../components/SeoHead.astro";
 import { site } from "../data/site";
+import { loadPostList } from "../lib/content";
 import { externalHref, type SeoMeta } from "../lib/seo";
 
 type Props = SeoMeta;
 
 const { github, twitter, linkedin, email } = site.contact;
 
+const posts = await loadPostList();
+
 const headerLinks = [
-  { label: "Tools", href: "/#sawt" },
   { label: "Work", href: "/#work" },
-  { label: "Writing", href: "/#writing" },
+  ...(posts.length ? [{ label: "Writing", href: "/blog" }] : []),
+  { label: "Terminal", href: "/terminal" },
   ...(github ? [{ label: "GitHub", href: externalHref(github) }] : []),
 ];
 
 const footerLinks = [
-  { label: "Email me", href: `mailto:${email}` },
+  ...(github ? [{ label: "GitHub", href: externalHref(github) }] : []),
   ...(twitter ? [{ label: "X", href: externalHref(twitter) }] : []),
   ...(linkedin ? [{ label: "LinkedIn", href: externalHref(linkedin) }] : []),
-  { label: "Terminal", href: "/terminal" },
+  { label: "RSS", href: "/rss.xml" },
+  { label: "vue-use-state", href: "https://github.com/ahmedragab20/vue-use-state" },
+  { label: "leptos-axum-tailwind", href: "https://github.com/ahmedragab20/leptos-axum-tailwind" },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-theme="out-loud">
+<html lang="en" data-theme="press-a-key">
   <head>
-    <SeoHead {...Astro.props} themeColor="#cbdfe6" colorScheme="light" />
+    <SeoHead {...Astro.props} themeColor="#ffcf24" colorScheme="light" />
     <link
       rel="preload"
-      href="/fonts/readex-pro-latin.woff2"
+      href="/fonts/familjen-grotesk-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    {/* Self-hosted, no Google CDN. Browsers only fetch the files a page uses. */}
+    {/* Self-hosted, no Google CDN */}
     <style is:inline>
       @font-face {
-        font-family: "Readex Pro";
-        font-weight: 160 700;
+        font-family: "Familjen Grotesk";
+        font-weight: 400 700;
         font-display: swap;
-        src: url("/fonts/readex-pro-latin.woff2") format("woff2");
+        src: url("/fonts/familjen-grotesk-latin.woff2") format("woff2");
         unicode-range:
-          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
-          U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      @font-face {
-        font-family: "Readex Pro";
-        font-weight: 160 700;
-        font-display: swap;
-        src: url("/fonts/readex-pro-arabic.woff2") format("woff2");
-        unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+          U+0000-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B,
+          U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044,
+          U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
       }
     </style>
     <slot name="head" />
   </head>
   <body class="ragab-page">
     <a class="ragab-page__skip" href="#content">Skip to content</a>
-    <PageHeader links={headerLinks} />
+    <PageHeader
+      links={headerLinks}
+      action={site.founders ? { label: "For founders", href: site.founders } : undefined}
+    />
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <PageFooter title="Your turn to talk." links={footerLinks} />
+    <PageFooter email={email} links={footerLinks}>
+      Mostly web, and Mac and mobile too.
+      {
+        site.founders ? (
+          <>
+            If you run a company and want something built or looked after, start with
+            <a href={site.founders}>my site for founders</a>.
+          </>
+        ) : null
+      }
+    </PageFooter>
   </body>
 </html>

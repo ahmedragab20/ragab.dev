@@ -1,35 +1,68 @@
 /**
- * Tokens for the page surface (home + blog), used with data-theme="out-loud".
+ * Tokens for the page surface (home + blog), used with data-theme="press-a-key".
  *
  * Same token names as the terminal palettes, so prose and shared parts work on
  * both. It isn't in palettes.ts on purpose: the page has one look, and the
  * terminal's theme picker stays about terminals.
  */
-[data-theme="out-loud"] {
-  --bg: #cbdfe6;
-  --panel: #ffffff;
-  --fg: #0d1a1f;
-  --dim: #4b6f78;
-  --muted: #34505a;
-  --bright: #0d1a1f;
-  --accent: #0a5960;
+[data-theme="press-a-key"] {
+  --bg: #ffcf24;
+  --panel: #fffaea;
+  --fg: #17150f;
+  --dim: #4d4630;
+  --muted: #4d4630;
+  --bright: #17150f;
+  --accent: #16368f;
   --on-accent: #ffffff;
-  --border: #0d1a1f;
-  --font-page: "Readex Pro", system-ui, sans-serif;
+  --border: #17150f;
+  --font-page: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
 
-  /* The sawt mark's own ink */
-  --sawt-ink: #161616;
+  /* The dark parts: the screen, the work section, the filled button */
+  --night: #17150f;
+  --on-night: #ffffff;
+  --on-night-dim: #d8d3c1;
+  --hot: #ff5a36;
 
-  /* gx-ui's own look, for the dialog samples only */
-  --gx-panel: #ffffff;
-  --gx-ink: #1f1c28;
-  --gx-soft: #55515f;
-  --gx-line: #e4e2ea;
-  --gx-control-line: #cfccd6;
-  --gx-danger: #b32441;
-  --gx-danger-line: #8f1c34;
-  --gx-danger-wash: #fdeaea;
-  --gx-on-danger: #ffffff;
-  --gx-shadow: rgba(31, 28, 40, 0.14);
-  --gx-font: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  /* The keyboard. Each key colour has a face, the ink on it, and its lower edge */
+  --case: #2b2922;
+  --key: #f3efe2;
+  --key-ink: #66614f;
+  --key-edge: #c4bfad;
+  --key-mod: #565244;
+  --key-mod-ink: #e2ddcc;
+  --key-mod-edge: #3b382e;
+  --key-white: #ffffff;
+  --key-white-edge: #b9b5a6;
+  --key-red: #ff5a36;
+  --key-red-edge: #b8330f;
+  --key-orange: #ff9a45;
+  --key-orange-edge: #b8611b;
+  --key-green: #8fd17a;
+  --key-green-edge: #4e8f3b;
+  --key-violet: #a48bff;
+  --key-violet-edge: #6549c9;
+  --key-pink: #ff9fc0;
+  --key-pink-edge: #c25c80;
+  --key-blue: #2a56d4;
+  --key-blue-edge: #16368f;
+  --key-coal: #3d3a31;
+  --key-coal-edge: #1a1813;
+
+  /* The same colours as type on the dark screen, where the key's own is too dark */
+  --lit-blue: #7d9dff;
+  --lit-yellow: #ffcf24;
+
+  /* The pictures on the screen */
+  --roto-1: #ffb547;
+  --roto-2: #ff9a45;
+  --roto-3: #ff5a36;
+  --roto-4: #ff8440;
+  --roto-dot: #fff3df;
+  --diffing-add: #8fd17a;
+  --diffing-cut: #e0646f;
+  --diffing-both: #fff8e6;
+  --gx-violet: #a48bff;
+  --gx-deep: #6549c9;
+  --gx-soft: #c5b6ff;
+  --gx-pale: #e6e1fb;
 }

@@ -1,6 +1,6 @@
+export { bindKeyboard } from "./bind-keyboard";
 export { bindSlips } from "./bind-slips";
-export { FoundersLink, type FoundersLinkProps } from "./FoundersLink";
-export { GxDialog, type GxDialogProps } from "./GxDialog";
+export { Keyboard, type KeyboardProps, type KeyTone, type LetterKey } from "./Keyboard";
 export {
   PageFooter,
   PageHeader,
@@ -9,6 +9,13 @@ export {
   type PageLink,
 } from "./PageChrome";
 export { PostList, formatPostDate, type PostListItem, type PostListProps } from "./PostList";
-export { Said, type SaidProps } from "./Said";
-export { SawtMark } from "./SawtMark";
-export { Slip, SlipsToggle, type SlipProps, type SlipsToggleProps } from "./Slips";
+export {
+  Screen,
+  ScreenPanel,
+  TalkPanel,
+  type ScreenPanelProps,
+  type ScreenProps,
+  type TalkPanelProps,
+} from "./Screen";
+export type { ScreenArtName } from "./ScreenArt";
+export { Slip, SlipsNote, type SlipProps, type SlipsNoteProps } from "./Slips";

@@ -78,7 +78,7 @@ export const site: SiteConfig = {
     {
       name: "ragab.dev",
       description:
-        "This site — a page you can read out loud, with the terminal still at /terminal. Astro + React islands, 66-palette token theme engine, Cloudflare edge.",
+        "This site — a keyboard you can press, with the terminal still at /terminal. Astro + React islands, 66-palette token theme engine, Cloudflare edge.",
       url: "https://ragab.dev",
       tech: ["astro", "react", "cloudflare"],
     },

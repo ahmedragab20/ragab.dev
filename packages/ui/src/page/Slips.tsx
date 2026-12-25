@@ -7,27 +7,19 @@ export function Slip({ children }: SlipProps) {
   return <s className="ragab-slip">{children}</s>;
 }
 
-export type SlipsToggleProps = {
+export type SlipsNoteProps = {
   /** Shown while the slips are on the page. */
-  noteIn: string;
-  labelIn: string;
+  before: ReactNode;
   /** Shown once they've been taken out. */
-  noteOut: string;
-  labelOut: string;
+  after: ReactNode;
 };
 
-/** The button that takes every Slip out. Needs `bindSlips` on an ancestor. */
-export function SlipsToggle({ noteIn, labelIn, noteOut, labelOut }: SlipsToggleProps) {
+/** Words that change with the slips. Works inside a sentence. */
+export function SlipsNote({ before, after }: SlipsNoteProps) {
   return (
-    <div className="ragab-slips">
-      <p className="ragab-slips__note" role="status">
-        <span className="ragab-slips__in">{noteIn}</span>
-        <span className="ragab-slips__out">{noteOut}</span>
-      </p>
-      <button type="button" className="ragab-slips__btn" data-slips-toggle="">
-        <span className="ragab-slips__in">{labelIn}</span>
-        <span className="ragab-slips__out">{labelOut}</span>
-      </button>
-    </div>
+    <>
+      <span className="ragab-slips__in">{before}</span>
+      <span className="ragab-slips__out">{after}</span>
+    </>
   );
 }
