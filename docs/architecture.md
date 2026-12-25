@@ -7,9 +7,9 @@ Personal site for **ragab.dev** — a home page and blog, plus a classic termina
 | Principle | How it shows up |
 | --- | --- |
 | Minimal | Few surfaces: page, blog, terminal |
-| Spoken | The home page reads as dictated; its slips come out with one button |
+| Spoken | The home page is written the way I talk; the Delete key takes the slips out |
 | Modern | Astro + React islands, edge runtime |
-| Interactive | A full terminal at `/terminal` |
+| Interactive | A keyboard to press on the home page, a full terminal at `/terminal` |
 | Creative | 50+ themes, subtle motion, content as commands |
 
 ## Stack
@@ -118,8 +118,9 @@ Terminal commands map to content:
 
 Both layouts share `SeoHead`. Announcements stay terminal-only (`announcements` command) for v1.
 
-The home page ships no React to the browser. Its one button is a few lines of script (`bindSlips`) that set
-`data-slips` on `<html>`; CSS hides the slips.
+The home page ships no React to the browser. Two small scripts set attributes and CSS does the rest: `bindSlips` sets
+`data-slips` on `<html>` to hide the slips, and `bindKeyboard` picks the panel on the screen. Without them the letter
+keys are plain links to the panels.
 
 ## Command surface (v1)
 
@@ -134,7 +135,7 @@ Shell: `help` `clear` `ls` `neofetch`
 - Persistence: `localStorage` key `ragab.dev.theme`
 - Apply: set CSS custom properties on `:root`
 - Documented in Storybook under **Themes**
-- Terminal only. The home page and blog have one look, `data-theme="out-loud"` from `@ragab/themes/page.css`
+- Terminal only. The home page and blog have one look, `data-theme="press-a-key"` from `@ragab/themes/page.css`
 
 ## What Hono owns (now vs later)
 

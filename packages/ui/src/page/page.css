@@ -7,12 +7,13 @@
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-page);
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -26,17 +27,16 @@
 
 .ragab-page a {
   color: inherit;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
 }
 
 .ragab-page a:hover {
-  color: var(--accent);
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 4px;
 }
 
 .ragab-page :is(a, button):focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 4px solid var(--fg);
   outline-offset: 3px;
 }
 
@@ -46,16 +46,26 @@
   left: 0;
   z-index: 1;
   padding: 12px 20px;
-  background: var(--fg);
+  background: var(--night);
   transform: translateY(-120%);
 }
 
 .ragab-page a.ragab-page__skip {
-  color: var(--panel);
+  color: var(--on-night);
 }
 
 .ragab-page__skip:focus {
   transform: none;
+}
+
+/* For screen readers only */
+.ragab-page__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .ragab-page > main {
@@ -67,14 +77,11 @@
 }
 
 .ragab-page__wrap {
+  --gutter: max(clamp(18px, 4.15vw, 80px), env(safe-area-inset-left), env(safe-area-inset-right));
   width: 100%;
-  max-width: 1360px;
+  max-width: 2000px;
   margin: 0 auto;
-  padding-inline: max(
-    clamp(18px, 5vw, 72px),
-    env(safe-area-inset-left),
-    env(safe-area-inset-right)
-  );
+  padding-inline: var(--gutter);
 }
 
 /* ── Header and footer ── */
@@ -84,8 +91,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 32px;
-  padding-top: 16px;
+  gap: 0 30px;
+  padding-top: 18px;
+  font-weight: 600;
 }
 
 .ragab-page-header a {
@@ -97,100 +105,65 @@
 
 .ragab-page-header a:hover {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .ragab-page-header__home {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.4375rem;
+  font-weight: 700;
 }
 
 .ragab-page-header__nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 28px;
+  gap: 0 30px;
+}
+
+.ragab-page a.ragab-page-header__action {
+  padding: 0 22px;
+  background: var(--night);
+  color: var(--on-night);
+}
+
+.ragab-page a.ragab-page-header__action:hover {
+  background: var(--hot);
+  color: var(--fg);
+  text-decoration: none;
 }
 
 .ragab-page-footer {
-  background: var(--accent);
-  color: var(--on-accent);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 40px 64px;
+  padding-block: 72px;
 }
 
-.ragab-page-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px 64px;
-  padding-block: clamp(48px, 6vw, 88px);
-}
-
-.ragab-page-footer__title {
-  margin: 0;
-  font-size: clamp(2.375rem, 5.6vw, 5rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+.ragab-page-footer__note {
+  margin: 18px 0 0;
+  max-width: 28em;
+  text-wrap: pretty;
 }
 
 .ragab-page-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 32px;
-  font-size: 1.1875rem;
-  font-weight: 500;
+  align-content: flex-end;
+  gap: 0 28px;
+  font-weight: 600;
 }
 
 .ragab-page-footer__links a {
   display: flex;
   align-items: center;
-  min-height: 48px;
-}
-
-.ragab-page .ragab-page-footer a:hover {
-  color: inherit;
-}
-
-.ragab-page .ragab-page-footer a:focus-visible {
-  outline-color: var(--on-accent);
+  min-height: 44px;
 }
 
 /* ── Slips: words said by mistake, shown until the reader takes them out ── */
 
 .ragab-slip {
-  color: var(--dim);
-  font-weight: 300;
+  font-weight: 400;
+  opacity: 0.74;
   text-decoration-thickness: 0.06em;
-}
-
-.ragab-slips {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  max-width: 520px;
-}
-
-.ragab-slips__note {
-  margin: 0;
-  font-size: 1.1875rem;
-  text-wrap: pretty;
-}
-
-.ragab-slips__btn {
-  min-height: 52px;
-  padding: 0 24px;
-  border: 1.5px solid var(--border);
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.ragab-slips__btn:hover {
-  background: var(--fg);
-  color: var(--panel);
 }
 
 .ragab-slips__out,
@@ -204,343 +177,613 @@
 
 /* ── Type ── */
 
-.ragab-page__title {
+.ragab-page__title,
+.ragab-big {
   margin: 0;
-  font-size: clamp(2.375rem, 6.5vw, 5.75rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  text-wrap: pretty;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.ragab-page__title {
+  font-size: clamp(2.375rem, 3.9vw, 4.75rem);
 }
 
 .ragab-big {
-  margin: 0;
-  font-size: clamp(1.75rem, 3.55vw, 3.125rem);
-  font-weight: 500;
-  line-height: 1.24;
-  letter-spacing: -0.025em;
-  text-wrap: pretty;
-}
-
-.ragab-big--mid {
-  font-size: clamp(1.625rem, 3vw, 2.625rem);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-}
-
-.ragab-big--small {
-  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-size: clamp(2.375rem, 5vw, 5.25rem);
+  overflow-wrap: anywhere;
 }
 
 .ragab-body {
   margin: 24px 0 0;
   max-width: 600px;
-  font-size: 1.125rem;
   text-wrap: pretty;
-}
-
-.ragab-body + .ragab-body {
-  margin-top: 20px;
 }
 
 .ragab-body--link a {
   font-weight: 600;
 }
 
-.ragab-body--links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
+/* ── Home: the intro and the screen, side by side ── */
+
+.ragab-desk {
+  /* The keyboard is 58 columns wide and everything on it is measured in --k */
+  --k: min(6.32vw, 121px);
 }
 
-/* ── Sections ── */
-
-.ragab-hero {
-  padding-block: clamp(40px, 5.6vw, 80px) clamp(56px, 7vw, 104px);
-}
-
-.ragab-hero__row {
-  display: flex;
-  flex-wrap: wrap;
+.ragab-desk__top {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: 44px;
   align-items: stretch;
-  justify-content: space-between;
-  gap: 24px 48px;
-  margin-top: clamp(32px, 4vw, 56px);
+  padding-block: 24px;
 }
 
-.ragab-hero__row > .ragab-slips {
-  flex: 1 1 400px;
-}
-
-.ragab-founders {
-  flex: 0 1 460px;
+.ragab-desk__intro {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
-  padding: 24px 28px;
-  background: var(--fg);
-  font-size: 1.1875rem;
-  line-height: 1.5;
+  gap: 24px;
 }
 
-.ragab-page a.ragab-founders,
-.ragab-page a.ragab-founders:hover {
-  color: var(--panel);
-  text-decoration: none;
-}
-
-.ragab-founders:hover {
-  background: var(--accent);
-}
-
-.ragab-founders__why {
-  font-weight: 300;
+.ragab-desk__intro > p {
+  margin: 0;
+  max-width: 27em;
+  font-size: 1.25rem;
   text-wrap: pretty;
 }
 
-.ragab-founders__go {
+/* ── Screen ── */
+
+.ragab-screen {
+  display: grid;
+  min-height: 304px;
+  background: var(--night);
+  color: var(--on-night);
+}
+
+.ragab-screen a:focus-visible {
+  outline-color: var(--bg);
+}
+
+/* Panels share one cell, so the screen is as tall as its longest one and the keys stay put */
+.ragab-panel {
+  --on: var(--on-night);
+  grid-area: 1 / 1;
+  display: flex;
+  visibility: hidden;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: stretch;
+  min-width: 0;
+  padding: 30px 34px;
+}
+
+/* bindKeyboard sets data-live. Until then, the keys are plain links to the panels */
+.ragab-panel[data-on],
+.ragab-screen:not([data-live]) .ragab-panel:target {
+  visibility: visible;
+}
+
+.ragab-screen:not([data-live]):has(.ragab-panel:target) .ragab-panel:not(:target) {
+  visibility: hidden;
+}
+
+.ragab-panel[data-tone="blue"] {
+  --on: var(--lit-blue);
+}
+
+.ragab-panel[data-tone="coal"] {
+  --on: var(--lit-yellow);
+}
+
+.ragab-panel[data-tone="green"] {
+  --on: var(--key-green);
+}
+
+.ragab-panel[data-tone="orange"] {
+  --on: var(--key-orange);
+}
+
+.ragab-panel[data-tone="violet"] {
+  --on: var(--key-violet);
+}
+
+.ragab-panel[data-tone="red"] {
+  --on: var(--key-red);
+}
+
+.ragab-panel__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ragab-panel__title {
+  margin: 0;
+  color: var(--on);
+  font-size: clamp(3.25rem, 6.6vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.ragab-panel__text > p {
+  margin: 16px 0 0;
+  max-width: 31em;
+  text-wrap: pretty;
+}
+
+.ragab-panel__text > .ragab-panel__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-top: auto;
+  padding-top: 16px;
   font-weight: 600;
 }
 
-.ragab-band {
-  background: var(--panel);
-}
-
-.ragab-sawt {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 40px 72px;
-  padding-block: clamp(48px, 6vw, 88px);
-}
-
-.ragab-sawt__intro {
-  flex: 1 1 560px;
-  min-width: 0;
-}
-
-.ragab-sawt__intro .ragab-big + .ragab-body {
-  margin-top: 28px;
-}
-
-.ragab-sawt-mark {
-  flex: 0 1 380px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin: 0;
-}
-
-.ragab-sawt-mark svg {
-  width: min(230px, 56vw);
+.ragab-panel__art {
+  flex: none;
+  align-self: center;
+  width: clamp(150px, 14.5vw, 270px);
   height: auto;
-  color: var(--sawt-ink);
 }
 
-.ragab-sawt-mark figcaption {
-  font-size: 1.625rem;
-  font-weight: 500;
-  line-height: 1.5;
+/* Holding Option */
+
+.ragab-screen[data-talk] .ragab-panel {
+  visibility: hidden;
 }
 
-.ragab-sawt__pairs {
-  flex: 1 1 100%;
+.ragab-screen[data-talk] .ragab-talk {
+  visibility: visible;
+}
+
+/* What's said and what's typed share one cell too, and unsaid words keep their place */
+.ragab-talk :is(.ragab-talk__line, .ragab-talk__note) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 32px 48px;
-  padding-top: 8px;
 }
 
-.ragab-sawt__model {
-  flex: 1 1 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-  gap: 28px 72px;
-  padding-top: clamp(28px, 3.4vw, 44px);
-  border-top: 1.5px solid var(--border);
+.ragab-talk [data-when] {
+  grid-area: 1 / 1;
 }
 
-.ragab-sawt__model-pairs {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.ragab-talk :is([data-when], [data-word]) {
+  visibility: hidden;
 }
 
-.ragab-said {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.ragab-screen[data-talk="said"] :is([data-when="said"], [data-said]),
+.ragab-screen[data-talk="typed"] [data-when="typed"],
+.ragab-screen[data-talk="short"] [data-when="short"] {
+  visibility: visible;
 }
 
-.ragab-said > p {
+.ragab-talk__line {
   margin: 0;
+  font-size: clamp(2.125rem, 3.8vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
-.ragab-said__said {
-  color: var(--dim);
-  font-weight: 300;
+.ragab-panel__text > .ragab-talk__note {
+  align-items: end;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
-.ragab-said__typed {
-  font-size: 1.3125rem;
-  font-weight: 500;
-  line-height: 1.45;
-  white-space: pre-line;
-}
-
-.ragab-said__why {
-  color: var(--dim);
-}
-
-.ragab-split {
+.ragab-talk__wave {
   display: flex;
-  flex-wrap: wrap;
-  gap: 36px 72px;
-  padding-top: clamp(64px, 8vw, 120px);
-}
-
-.ragab-split > .ragab-big {
-  flex: 1 1 560px;
-}
-
-.ragab-split__side {
-  flex: 1 1 340px;
-  max-width: 460px;
-}
-
-.ragab-split__side > .ragab-body:first-child {
-  margin-top: 8px;
-}
-
-.ragab-split--center {
+  flex: none;
   align-items: center;
+  align-self: center;
+  justify-content: space-between;
+  width: clamp(150px, 14.5vw, 270px);
+  height: clamp(120px, 11vw, 200px);
 }
 
-.ragab-split--center > :first-child {
-  flex: 1 1 520px;
+.ragab-talk__wave i {
+  width: 5.5%;
+  background: var(--lit-yellow);
+}
+
+.ragab-screen[data-talk="said"] .ragab-talk__wave i {
+  animation: ragab-wave 0.7s ease-in-out infinite;
+}
+
+@keyframes ragab-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ── Keyboard: a picture of a real one, so it keeps a real one's round corners ── */
+
+.ragab-keyboard {
+  max-width: 1840px;
+  margin: 0 auto;
+  width: calc(100% - 2 * clamp(18px, 4.15vw, 80px));
+  padding: calc(var(--k) * 0.13) calc(var(--k) * 0.13) calc(var(--k) * 0.2);
+  border-radius: calc(var(--k) * 0.2) calc(var(--k) * 0.2) 0 0;
+  background: var(--case);
+}
+
+.ragab-keyboard__keys {
+  /* Keys give up some height on a short window, so the bottom row stays in view */
+  --key-height: clamp(
+    var(--k) * 0.8,
+    (100svh - 400px - 2.6vw - var(--k) * 0.33) / 5,
+    var(--k) * 0.99
+  );
+  display: grid;
+  grid-template-columns: repeat(58, minmax(0, 1fr));
+}
+
+.ragab-key {
+  --face: var(--key);
+  --ink: var(--key-ink);
+  --edge: var(--key-edge);
+  --depth: calc(var(--k) * 0.095);
+  display: block;
+  grid-column: span var(--span, 4);
   min-width: 0;
+  height: var(--key-height);
+  margin: 0;
+  padding: calc(var(--k) * 0.035);
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.ragab-jobs-section {
-  padding-top: clamp(72px, 9vw, 136px);
+.ragab-key[data-mod] {
+  --face: var(--key-mod);
+  --ink: var(--key-mod-ink);
+  --edge: var(--key-mod-edge);
 }
 
-.ragab-jobs-section > .ragab-big {
-  max-width: 1000px;
+.ragab-key[data-tone="white"] {
+  --face: var(--key-white);
+  --ink: var(--fg);
+  --edge: var(--key-white-edge);
+}
+
+.ragab-key[data-tone="red"] {
+  --face: var(--key-red);
+  --ink: var(--fg);
+  --edge: var(--key-red-edge);
+}
+
+.ragab-key[data-tone="orange"] {
+  --face: var(--key-orange);
+  --ink: var(--fg);
+  --edge: var(--key-orange-edge);
+}
+
+.ragab-key[data-tone="green"] {
+  --face: var(--key-green);
+  --ink: var(--fg);
+  --edge: var(--key-green-edge);
+}
+
+.ragab-key[data-tone="violet"] {
+  --face: var(--key-violet);
+  --ink: var(--fg);
+  --edge: var(--key-violet-edge);
+}
+
+.ragab-key[data-tone="pink"] {
+  --face: var(--key-pink);
+  --ink: var(--fg);
+  --edge: var(--key-pink-edge);
+}
+
+.ragab-key[data-tone="blue"] {
+  --face: var(--key-blue);
+  --ink: var(--on-night);
+  --edge: var(--key-blue-edge);
+}
+
+.ragab-key[data-tone="coal"] {
+  --face: var(--key-coal);
+  --ink: var(--on-night);
+  --edge: var(--key-coal-edge);
+}
+
+.ragab-key__cap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: calc(var(--k) * 0.09) calc(var(--k) * 0.12) calc(var(--k) * 0.17);
+  border-radius: calc(var(--k) * 0.12);
+  background: var(--face);
+  box-shadow: inset 0 calc(var(--depth) * -1) 0 var(--edge);
+  color: var(--ink);
+  font-size: calc(var(--k) * 0.25);
+  line-height: 1;
+  transition:
+    transform 0.09s,
+    box-shadow 0.09s;
+}
+
+.ragab-key[data-mod] > .ragab-key__cap {
+  justify-content: flex-end;
+  font-size: calc(var(--k) * 0.17);
+}
+
+.ragab-key[data-mod="r"] > .ragab-key__cap {
+  align-items: flex-end;
+}
+
+.ragab-key--space > .ragab-key__cap {
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--k) * 0.2);
+  font-weight: 600;
+}
+
+.ragab-key__sign {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: square;
+}
+
+.ragab-key__pair {
+  display: grid;
+  grid-column: span 4;
+  grid-template-rows: 1fr 1fr;
+  height: var(--key-height);
+}
+
+.ragab-key__pair > .ragab-key {
+  --depth: calc(var(--k) * 0.05);
+  grid-column: auto;
+  height: 100%;
+  min-height: 0;
+  padding-block: calc(var(--k) * 0.02);
+}
+
+.ragab-key__pair .ragab-key__cap {
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 calc(var(--k) * 0.05);
+  font-size: calc(var(--k) * 0.17);
+}
+
+/* The keys that work */
+
+.ragab-key--live {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ragab-page a.ragab-key--live {
+  text-decoration: none;
+}
+
+.ragab-key--live b,
+.ragab-key--live .ragab-key__sign {
+  /* 0.33 of --k on a full-height key, and smaller once the key is squeezed */
+  font-size: calc(var(--key-height) * 0.5 - var(--k) * 0.165);
+  font-weight: 700;
+}
+
+.ragab-key__label {
+  font-size: max(12px, var(--k) * 0.178);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ragab-key--live:hover .ragab-key__cap {
+  transform: translateY(calc(var(--k) * 0.02));
+}
+
+.ragab-key--live:is(:active, [aria-current], [data-down]) .ragab-key__cap,
+[data-slips="out"] .ragab-key--delete .ragab-key__cap {
+  --depth: calc(var(--k) * 0.03);
+  transform: translateY(calc(var(--k) * 0.055));
+}
+
+/* The light on the key that's down */
+.ragab-key--live:is([aria-current], [data-down]) .ragab-key__cap::after,
+[data-slips="out"] .ragab-key--delete .ragab-key__cap::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--k) * 0.12);
+  right: calc(var(--k) * 0.12);
+  width: calc(var(--k) * 0.12);
+  height: calc(var(--k) * 0.12);
+  border-radius: 50%;
+  background: var(--lit-yellow);
+}
+
+.ragab-page .ragab-key--live:focus-visible {
+  outline-color: var(--on-night);
+  outline-offset: -1px;
+}
+
+.ragab-key--option {
+  touch-action: none;
+}
+
+/* ── Work ── */
+
+.ragab-work {
+  background: var(--night);
+  color: var(--on-night);
+}
+
+.ragab-work > .ragab-page__wrap {
+  padding-block: clamp(64px, 7vw, 112px);
 }
 
 .ragab-jobs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 28px 40px;
-  margin: 40px 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 44px 40px;
+  margin: 52px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.ragab-jobs li {
-  padding-top: 14px;
-  border-top: 1.5px solid var(--border);
-}
-
 .ragab-jobs h3 {
   margin: 0;
-  font-size: 1.3125rem;
-  font-weight: 600;
+  font-size: clamp(1.875rem, 2.9vw, 2.875rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .ragab-jobs p {
-  margin: 4px 0 0;
+  margin: 10px 0 0;
+  color: var(--on-night-dim);
   text-wrap: pretty;
 }
 
-.ragab-jobs__note {
-  color: var(--muted);
+/* ── Smaller screens: the working keys only, big enough for a thumb ── */
+
+@media (max-width: 980px) {
+  .ragab-desk {
+    --k: min(14.5vw, 120px);
+  }
+
+  .ragab-desk__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  /* Twelve working keys make two rows of six. Without Return, Delete takes its place */
+  .ragab-keyboard__keys {
+    --key-height: calc(var(--k) * 0.99);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .ragab-key:not(.ragab-key--live),
+  .ragab-key__pair,
+  .ragab-key--option[data-second] {
+    display: none;
+  }
+
+  .ragab-key--live {
+    grid-column: auto;
+  }
+
+  .ragab-key--enter {
+    order: 1;
+  }
+
+  .ragab-key--enter .ragab-key__label {
+    white-space: normal;
+  }
+
+  .ragab-key--option {
+    order: 2;
+  }
+
+  .ragab-key--delete {
+    order: 3;
+  }
+
+  .ragab-keyboard__keys:not([data-enter]) .ragab-key--delete {
+    grid-column: span 2;
+  }
+
+  .ragab-key__label {
+    font-size: max(14px, var(--k) * 0.15);
+  }
 }
 
-.ragab-duo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-  gap: 56px 72px;
-  padding-block: clamp(72px, 9vw, 136px) clamp(64px, 8vw, 112px);
+@media (max-width: 560px) {
+  .ragab-desk {
+    --k: 23vw;
+  }
+
+  .ragab-page-header__home {
+    flex: 1 1 100%;
+  }
+
+  .ragab-page-header__nav {
+    gap: 0 20px;
+  }
+
+  .ragab-panel {
+    padding: 24px 20px;
+  }
+
+  .ragab-panel__title {
+    font-size: min(12.5vw, 3.25rem);
+  }
+
+  .ragab-panel__art {
+    display: none;
+  }
+
+  .ragab-talk {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ragab-talk__wave {
+    align-self: start;
+    height: 64px;
+  }
+
+  .ragab-keyboard {
+    width: calc(100% - 20px);
+  }
+
+  /* Nine letters make three rows of three. With Return, three rows of four */
+  .ragab-keyboard__keys {
+    --key-height: calc(var(--k) * 0.8);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ragab-keyboard__keys[data-enter] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ragab-key--enter {
+    grid-column: span 3;
+  }
+
+  .ragab-key--option,
+  .ragab-key--delete,
+  .ragab-keyboard__keys:not([data-enter]) .ragab-key--delete {
+    grid-column: 1 / -1;
+  }
+
+  /* Next to the screen, so the words show while a thumb holds it */
+  .ragab-key--option {
+    order: -1;
+  }
 }
 
-/* ── gx-ui dialog samples: that system's look, not this page's ── */
-
-.ragab-gx {
-  flex: 1 1 380px;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(> .ragab-page) {
+    scroll-behavior: smooth;
+  }
 }
 
-.ragab-gx-dialog {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 24px;
-  border: 1px solid var(--gx-line);
-  border-radius: 20px;
-  background: var(--gx-panel);
-  box-shadow: 0 18px 40px var(--gx-shadow);
-  color: var(--gx-ink);
-  font-family: var(--gx-font);
-}
-
-.ragab-gx-dialog__icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--gx-danger-wash);
-  color: var(--gx-danger);
-}
-
-.ragab-gx-dialog__text {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.ragab-gx-dialog__title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.ragab-gx-dialog__body {
-  color: var(--gx-soft);
-  font-size: 0.875rem;
-}
-
-.ragab-gx-dialog__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.ragab-gx-dialog__btn {
-  display: flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--gx-control-line);
-  border-radius: 8px;
-  background: var(--gx-panel);
-  box-shadow: 0 1px 2px var(--gx-shadow);
-  font-size: 0.875rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.ragab-gx-dialog__btn--danger {
-  border-color: var(--gx-danger-line);
-  background: var(--gx-danger);
-  color: var(--gx-on-danger);
+@media (prefers-reduced-motion: reduce) {
+  .ragab-page * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* ── Writing ── */
@@ -585,8 +828,10 @@
 }
 
 .ragab-post__body {
-  max-width: 720px;
+  max-width: 820px;
   margin-top: clamp(32px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 50px);
+  background: var(--panel);
   font-size: 1.125rem;
   line-height: 1.7;
   overflow-wrap: break-word;

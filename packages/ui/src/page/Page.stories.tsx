@@ -1,25 +1,32 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useRef, type ReactNode } from "react";
 import {
+  bindKeyboard,
   bindSlips,
-  FoundersLink,
-  GxDialog,
+  Keyboard,
   PageFooter,
   PageHeader,
   PostList,
-  Said,
-  SawtMark,
+  Screen,
+  ScreenPanel,
   Slip,
-  SlipsToggle,
+  SlipsNote,
+  TalkPanel,
+  type KeyboardProps,
 } from "./index";
 import "./page.css";
 
 /** The page surface has its own tokens, so the theme toolbar doesn't change it. */
 function PageSurface({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => (ref.current ? bindSlips(ref.current) : undefined), []);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const unbind = [bindSlips(root), bindKeyboard(root)];
+    return () => unbind.forEach((stop) => stop());
+  }, []);
   return (
-    <div ref={ref} className="ragab-page" data-theme="out-loud">
+    <div ref={ref} className="ragab-page" data-theme="press-a-key">
       {children}
     </div>
   );
@@ -39,75 +46,72 @@ const meta = {
 export default meta;
 type Story = StoryObj;
 
-export const Slips: Story = {
-  render: () => (
-    <div className="ragab-page__wrap ragab-hero">
-      <h1 className="ragab-page__title">
-        I build <Slip>websites, no wait,</Slip> tools for developers.
-      </h1>
-      <div className="ragab-hero__row">
-        <SlipsToggle
-          noteIn="The crossed-out words are my slips."
-          labelIn="Take the slips out"
-          noteOut="That’s how sawt would have typed it."
-          labelOut="Put the slips back"
-        />
-      </div>
-    </div>
-  ),
-};
-
-export const Founders: Story = {
-  render: () => (
-    <div className="ragab-page__wrap ragab-hero">
-      <div className="ragab-hero__row">
-        <FoundersLink href="https://example.com" />
-      </div>
-    </div>
-  ),
-};
-
-export const Sawt: Story = {
-  render: () => (
-    <div className="ragab-band">
-      <div className="ragab-page__wrap ragab-sawt">
-        <SawtMark />
-        <div className="ragab-sawt__pairs">
-          <Said
+/** Press S or D, hold Option, or press Delete. */
+function Desk({ enter }: Pick<KeyboardProps, "enter">) {
+  return (
+    <div className="ragab-desk">
+      <div className="ragab-page__wrap ragab-desk__top">
+        <div className="ragab-desk__intro">
+          <h1 className="ragab-page__title">
+            I build <Slip>websites, no wait,</Slip> tools for developers.
+          </h1>
+          <p role="status">
+            <SlipsNote
+              before="Delete takes out my slips."
+              after="That’s how sawt would have typed it."
+            />
+          </p>
+        </div>
+        <Screen>
+          <ScreenPanel
+            first
+            id="story-sawt"
+            letter="s"
+            tone="blue"
+            title="sawt"
+            art="sawt"
+            links={[{ label: "Get sawt", href: "#get" }]}
+          >
+            It’s <Slip>a website, sorry,</Slip> a Mac app.
+          </ScreenPanel>
+          <ScreenPanel
+            id="story-diffing"
+            letter="d"
+            tone="green"
+            title="diffing"
+            art="diffing"
+            links={[{ label: "Get diffing", href: "#get" }]}
+          >
+            Where I <Slip>argue with, I mean,</Slip> review my coding agents.
+          </ScreenPanel>
+          <TalkPanel
             said="Tell Sarah to bring the cake, no wait, Sam."
             typed="Tell Sam to bring the cake."
+            notes={{
+              said: "This is what I say. Let go when it’s done.",
+              typed: "That’s what sawt types.",
+              short: "Hold Option until the whole sentence is there, then let go.",
+            }}
           />
-          <Said
-            said="There was no wait at the clinic today."
-            typed="There was no wait at the clinic today."
-            why="Here it’s what I’m saying, so it stays."
-          />
-        </div>
+        </Screen>
       </div>
+      <Keyboard
+        name="Ahmed Ragab"
+        letters={[
+          { letter: "s", label: "sawt", href: "#story-sawt", tone: "blue" },
+          { letter: "d", label: "diffing", href: "#story-diffing", tone: "green" },
+        ]}
+        enter={enter}
+      />
     </div>
-  ),
-};
+  );
+}
 
-export const GxDialogs: Story = {
-  render: () => (
-    <div className="ragab-page__wrap ragab-hero">
-      <div className="ragab-gx" aria-hidden="true">
-        <GxDialog
-          title="Revoke this passkey?"
-          body="It stops working at once. Sara can add a new one."
-          cancel="Cancel"
-          confirm="Revoke passkey"
-        />
-        <GxDialog
-          lang="ar"
-          title="هل تريد إبطال مفتاح المرور هذا؟"
-          body="يتوقف المفتاح عن العمل فورًا. يمكن لسارة إضافة مفتاح جديد."
-          cancel="إلغاء"
-          confirm="إبطال المفتاح"
-        />
-      </div>
-    </div>
-  ),
+export const ScreenAndKeyboard: Story = { render: () => <Desk /> };
+
+/** Return is a plain key until there's somewhere for it to go. */
+export const WithReturn: Story = {
+  render: () => <Desk enter={{ label: "for founders", href: "https://example.com" }} />,
 };
 
 export const Posts: Story = {
@@ -133,11 +137,14 @@ export const HeaderAndFooter: Story = {
     <>
       <PageHeader
         links={[
-          { label: "Tools", href: "#tools" },
           { label: "Work", href: "#work" },
+          { label: "Terminal", href: "#terminal" },
         ]}
+        action={{ label: "For founders", href: "https://example.com" }}
       />
-      <PageFooter title="Your turn to talk." links={[{ label: "Email me", href: "#email" }]} />
+      <PageFooter email="hi@example.com" links={[{ label: "GitHub", href: "#github" }]}>
+        A line about the work.
+      </PageFooter>
     </>
   ),
 };

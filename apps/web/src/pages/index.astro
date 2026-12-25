@@ -1,14 +1,34 @@
 ---
-import { FoundersLink, GxDialog, PostList, Said, SawtMark, Slip, SlipsToggle } from "@ragab/ui/page";
+import {
+  Keyboard,
+  Screen,
+  ScreenPanel,
+  Slip,
+  SlipsNote,
+  TalkPanel,
+  type LetterKey,
+} from "@ragab/ui/page";
+import { themeNames } from "@ragab/themes";
 import { site } from "../data/site";
 import PageLayout from "../layouts/PageLayout.astro";
-import { loadPostList } from "../lib/content";
 import { bioSummary, personLd, websiteLd } from "../lib/seo";
 
 export const prerender = true;
 
-const posts = await loadPostList();
-const latest = posts.slice(0, 3);
+const { email } = site.contact;
+
+// Each letter links to the panel with the same id
+const letters: LetterKey[] = [
+  { letter: "w", label: "work", href: "#foodics", tone: "white" },
+  { letter: "e", label: "email", href: "#email", tone: "red" },
+  { letter: "r", label: "roto", href: "#roto", tone: "orange" },
+  { letter: "t", label: "terminal", href: "#terminal", tone: "coal" },
+  { letter: "s", label: "sawt", href: "#sawt", tone: "blue" },
+  { letter: "d", label: "diffing", href: "#diffing", tone: "green" },
+  { letter: "g", label: "gx-ui", href: "#gx-ui", tone: "violet" },
+  { letter: "n", label: "neovim", href: "#setup", tone: "coal" },
+  { letter: "m", label: "model", href: "#sawt-model", tone: "blue" },
+];
 ---
 
 <PageLayout
@@ -17,265 +37,182 @@ const latest = posts.slice(0, 3);
   path="/"
   jsonLd={[personLd(site), websiteLd(site)]}
 >
-  <Fragment slot="head">
-    {/* gx-ui's own typeface, for its two dialog samples */}
+  <noscript slot="head">
+    {/* The letters still work as links. Delete and Option need the script */}
     <style is:inline>
-      @font-face {
-        font-family: "IBM Plex Sans Arabic";
-        font-weight: 400;
-        font-display: swap;
-        src: url("/fonts/ibm-plex-sans-arabic-latin-400.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+2000-206F;
-      }
-      @font-face {
-        font-family: "IBM Plex Sans Arabic";
-        font-weight: 500;
-        font-display: swap;
-        src: url("/fonts/ibm-plex-sans-arabic-latin-500.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+2000-206F;
-      }
-      @font-face {
-        font-family: "IBM Plex Sans Arabic";
-        font-weight: 600;
-        font-display: swap;
-        src: url("/fonts/ibm-plex-sans-arabic-latin-600.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+2000-206F;
-      }
-      @font-face {
-        font-family: "IBM Plex Sans Arabic";
-        font-weight: 400;
-        font-display: swap;
-        src: url("/fonts/ibm-plex-sans-arabic-arabic-400.woff2") format("woff2");
-        unicode-range: U+0600-06FF;
-      }
-      @font-face {
-        font-family: "IBM Plex Sans Arabic";
-        font-weight: 500;
-        font-display: swap;
-        src: url("/fonts/ibm-plex-sans-arabic-arabic-500.woff2") format("woff2");
-        unicode-range: U+0600-06FF;
-      }
-      @font-face {
-        font-family: "IBM Plex Sans Arabic";
-        font-weight: 600;
-        font-display: swap;
-        src: url("/fonts/ibm-plex-sans-arabic-arabic-600.woff2") format("woff2");
-        unicode-range: U+0600-06FF;
+      .ragab-desk__hint,
+      .ragab-key--delete > *,
+      .ragab-key--option > * {
+        visibility: hidden;
       }
     </style>
-    <noscript>
-      <style is:inline>
-        .ragab-slips__btn {
-          display: none;
-        }
-      </style>
-    </noscript>
-  </Fragment>
+  </noscript>
 
-  <section class="ragab-page__wrap ragab-hero">
-    <h1 class="ragab-page__title">
-      Hi, I’m Ahmed Ragab. I build <Slip>websites, no wait,</Slip> tools for developers and
-      <Slip>um,</Slip> fast, honest systems.
-    </h1>
-    <div class="ragab-hero__row">
-      <SlipsToggle
-        noteIn="This page is written the way I talk. sawt, my dictation app, takes out slips like the crossed-out ones."
-        labelIn="Take the slips out"
-        noteOut="That’s how sawt, my dictation app, would have typed it."
-        labelOut="Put the slips back"
-      />
-      {site.founders ? <FoundersLink href={site.founders} /> : null}
-    </div>
-  </section>
-
-  <section id="sawt" class="ragab-band">
-    <div class="ragab-page__wrap ragab-sawt">
-      <div class="ragab-sawt__intro">
-        <h2 class="ragab-big">
-          sawt is <Slip>a website, sorry,</Slip> a Mac app. I hold Option and talk, and it types what
-          I meant.
-        </h2>
-        <p class="ragab-body">
-          The name is Arabic for voice. It works in any app you can paste into, and your voice stays
-          on your Mac. There are nine speech models to choose from, and a screen to compare them on
-          your own voice.
-        </p>
-        <p class="ragab-body ragab-body--link">
-          <a href="https://github.com/ahmedragab20/sawt">Get sawt on GitHub</a>
+  <div class="ragab-desk">
+    <div class="ragab-page__wrap ragab-desk__top">
+      <div class="ragab-desk__intro">
+        <h1 class="ragab-page__title">
+          I build <Slip>websites, no wait,</Slip> tools for developers and <Slip>um,</Slip> fast, honest
+          systems.
+        </h1>
+        <p>
+          I’m Ahmed Ragab, a software engineer in Egypt.
+          <span class="ragab-desk__hint">
+            The coloured keys all do something, here or on your own keyboard.
+            <span role="status">
+              <SlipsNote
+                before="Delete takes out my slips, the way sawt, my dictation app, does."
+                after="That’s how sawt, my dictation app, would have typed it."
+              />
+            </span>
+          </span>
         </p>
       </div>
-      <SawtMark />
-      <div class="ragab-sawt__pairs">
-        <Said
+
+      <Screen>
+        <ScreenPanel
+          first
+          id="sawt"
+          letter="s"
+          tone="blue"
+          title="sawt"
+          art="sawt"
+          links={[{ label: "Get sawt", href: "https://github.com/ahmedragab20/sawt" }]}
+        >
+          It’s <Slip>a website, sorry,</Slip> a Mac app. I hold Option and talk, and it types what I meant.
+          Nine speech models, and my voice stays on my Mac.
+        </ScreenPanel>
+        <ScreenPanel
+          id="diffing"
+          letter="d"
+          tone="green"
+          title="diffing"
+          art="diffing"
+          links={[{ label: "Get diffing", href: "https://github.com/ahmedragab20/diffing" }]}
+        >
+          Where I <Slip>argue with, I mean,</Slip> review my coding agents. I comment on a line, and they
+          answer. 55 MCP tools, all on my machine.
+        </ScreenPanel>
+        <ScreenPanel
+          id="roto"
+          letter="r"
+          tone="orange"
+          title="roto"
+          art="roto"
+          links={[{ label: "Get roto", href: "https://github.com/ahmedragab20/roto" }]}
+        >
+          ⌘Space and everything after it. Apps, windows, clipboard and emoji, in <Slip>fifty, no,</Slip>
+          about ten megabytes. There’s no network code in it.
+        </ScreenPanel>
+        <ScreenPanel
+          id="gx-ui"
+          letter="g"
+          tone="violet"
+          title="gx-ui"
+          art="gx"
+          links={[{ label: "Try the components", href: "https://gx-ui.ragab.dev" }]}
+        >
+          A client’s whole design system, which I built. <Slip>Eighty, no,</Slip> 89 components that read
+          right to left as easily as left to right.
+        </ScreenPanel>
+        <ScreenPanel
+          id="foodics"
+          letter="w"
+          tone="white"
+          title="Foodics Pay"
+          links={[{ label: "See where I was before", href: "#work" }]}
+        >
+          That’s where I work now, as a <Slip>frontend, no,</Slip> full-stack engineer: payments, restaurant
+          management and financial services.
+        </ScreenPanel>
+        <ScreenPanel
+          id="email"
+          letter="e"
+          tone="red"
+          title={email}
+          links={[{ label: "Send an email", href: `mailto:${email}` }]}
+        >
+          Write to me about any of this, or about something you’re <Slip>putting off, I mean,</Slip>
+          building.
+        </ScreenPanel>
+        <ScreenPanel
+          id="terminal"
+          letter="t"
+          tone="coal"
+          title="/terminal"
+          links={[{ label: "Open the terminal", href: "/terminal" }]}
+        >
+          The first version of this site was a terminal. It still runs, with <Slip>sixty, no,</Slip>
+          {themeNames.length} colour themes.
+        </ScreenPanel>
+        <ScreenPanel
+          id="setup"
+          letter="n"
+          tone="coal"
+          title="neovim"
+          links={[
+            { label: "neovim config", href: "https://github.com/ahmedragab20/nvim-config" },
+            { label: "pi setup", href: "https://github.com/ahmedragab20/pi" },
+          ]}
+        >
+          I <Slip>live, I mean,</Slip> work in neovim, inside Rex, with pi running the agents. The configs
+          are public.
+        </ScreenPanel>
+        <ScreenPanel
+          id="sawt-model"
+          letter="m"
+          tone="blue"
+          title="A new model"
+          links={[{ label: "Follow it on GitHub", href: "https://github.com/ahmedragab20/sawt" }]}
+        >
+          I’m training a small one for sawt, to <Slip>follow rules, no,</Slip> understand what I meant.
+          “Tuesday, no wait, Wednesday” becomes Wednesday, but “there was no wait” stays. It isn’t in the
+          released app yet.
+        </ScreenPanel>
+        <TalkPanel
           said="Tell Sarah to bring the cake, no wait, Sam."
           typed="Tell Sam to bring the cake."
+          notes={{
+            said: "This is what I say. Let go when it’s done.",
+            typed: "That’s what sawt types. The slip is gone, and it’s Sam’s job now.",
+            short: "Hold Option until the whole sentence is there, then let go.",
+          }}
         />
-        <Said
-          said="To-do list. Call Sarah. Send the report."
-          typed={"- [ ] Call Sarah\n- [ ] Send the report"}
-        />
-        <Said
-          said="The budget is 500 dollars. Scratch that. The budget is 700 dollars."
-          typed="The budget is $700."
-        />
-      </div>
-      <div id="sawt-model" class="ragab-sawt__model">
-        <div>
-          <h3 class="ragab-big ragab-big--mid">
-            Now I’m training a model to <Slip>follow rules, no,</Slip> understand what I meant.
-          </h3>
-          <p class="ragab-body">
-            It’s small, it runs on the Mac, and it goes by meaning, so the same words can be a
-            correction in one sentence and stay in the next. It’s learning from examples in 17
-            languages, with English and Arabic getting the most. It isn’t in the released app yet.
-          </p>
-        </div>
-        <div class="ragab-sawt__model-pairs">
-          <Said
-            said="Let’s meet on Tuesday, no wait, Wednesday at 10."
-            typed="Let’s meet on Wednesday at 10."
-            why="Here “no wait” is a correction."
-          />
-          <Said
-            said="There was no wait at the clinic today."
-            typed="There was no wait at the clinic today."
-            why="Here it’s what I’m saying, so it stays."
-          />
-        </div>
-      </div>
+      </Screen>
     </div>
-  </section>
 
-  <div class="ragab-page__wrap">
-    <section id="gx-ui" class="ragab-split ragab-split--center">
-      <div>
-        <h2 class="ragab-big">
-          I built gx-ui, a client’s whole design system. <Slip>Eighty, no,</Slip> 89 components that
-          read right to left as easily as left to right.
-        </h2>
-        <p class="ragab-body">
-          Arabic and English, light and dark, with keyboard access built in. Made with React Aria and
-          StyleX. It’s closed source, but you can try the components.
-        </p>
-        <p class="ragab-body ragab-body--link">
-          <a href="https://gx-ui.ragab.dev">Open gx-ui.ragab.dev</a>
-        </p>
-      </div>
-      <div class="ragab-gx" aria-hidden="true">
-        <GxDialog
-          title="Revoke this passkey?"
-          body="It stops working at once. Sara can add a new one."
-          cancel="Cancel"
-          confirm="Revoke passkey"
-        />
-        <GxDialog
-          lang="ar"
-          title="هل تريد إبطال مفتاح المرور هذا؟"
-          body="يتوقف المفتاح عن العمل فورًا. يمكن لسارة إضافة مفتاح جديد."
-          cancel="إلغاء"
-          confirm="إبطال المفتاح"
-        />
-      </div>
-    </section>
+    <Keyboard
+      letters={letters}
+      name={site.name}
+      enter={site.founders ? { label: "for founders", href: site.founders } : undefined}
+    />
+  </div>
 
-    <section id="diffing" class="ragab-split">
+  <section id="work" class="ragab-work">
+    <div class="ragab-page__wrap">
       <h2 class="ragab-big">
-        diffing is where I <Slip>argue with, I mean,</Slip> review my coding agents. I comment on a
-        line, and they answer.
-      </h2>
-      <div class="ragab-split__side">
-        <p class="ragab-body">
-          It runs on your own machine and opens your git changes in the browser. Agents connect over
-          MCP, with 55 tools. Plans get reviewed the same way, before there’s any code.
-        </p>
-        <p class="ragab-body ragab-body--link">
-          <a href="https://github.com/ahmedragab20/diffing">Get diffing on GitHub</a>
-        </p>
-      </div>
-    </section>
-
-    <section id="roto" class="ragab-split">
-      <h2 class="ragab-big">
-        roto is ⌘Space and everything after it. Apps, windows, clipboard, emoji, in
-        <Slip>fifty, no,</Slip> about ten megabytes.
-      </h2>
-      <div class="ragab-split__side">
-        <p class="ragab-body">
-          A native menu bar app for the Mac, written in Swift. One config file, no account, and no
-          network code.
-        </p>
-        <p class="ragab-body ragab-body--link">
-          <a href="https://github.com/ahmedragab20/roto">Get roto on GitHub</a>
-        </p>
-        <p class="ragab-body">
-          There are two smaller ones:
-          <a href="https://github.com/ahmedragab20/vue-use-state">vue-use-state</a> shares state
-          across a Vue app, and
-          <a href="https://github.com/ahmedragab20/leptos-axum-tailwind">leptos-axum-tailwind</a>
-          starts a full-stack Rust one.
-        </p>
-      </div>
-    </section>
-
-    <section id="work" class="ragab-jobs-section">
-      <h2 class="ragab-big">
-        I’ve been on the web for <Slip>six, scratch that,</Slip> seven-plus years. Foodics now.
-        Before that, BuildScan, Abwaab and Jetorder.
+        I’ve typed for a living for <Slip>six, scratch that,</Slip> seven-plus years
       </h2>
       <ul class="ragab-jobs">
         {
           site.experience?.map((job) => (
             <li>
               <h3>{job.org}</h3>
-              <p>{job.period ? `${job.role}, ${job.period}` : job.role}</p>
-              {job.note ? <p class="ragab-jobs__note">{job.note}</p> : null}
+              <p>
+                {job.period ? `${job.role}, ${job.period}.` : `${job.role}.`} {job.note}
+              </p>
             </li>
           ))
         }
       </ul>
-    </section>
-
-    <div class="ragab-duo">
-      <section id="writing">
-        {
-          latest.length ? (
-            <>
-              <h2 class="ragab-big ragab-big--small">I write things down, too.</h2>
-              <PostList posts={latest} />
-              <p class="ragab-body ragab-body--link ragab-body--links">
-                <a href="/blog">All posts</a>
-                <a href="/rss.xml">Follow by RSS</a>
-              </p>
-            </>
-          ) : (
-            <>
-              <h2 class="ragab-big ragab-big--small">
-                I haven’t published a post yet. <Slip>Next week, I swear.</Slip> The feed will get it
-                first.
-              </h2>
-              <p class="ragab-body ragab-body--link">
-                <a href="/rss.xml">Follow by RSS</a>
-              </p>
-            </>
-          )
-        }
-      </section>
-      <section id="setup">
-        <h2 class="ragab-big ragab-big--small">
-          I work in Rex and neovim, with pi running the agents.
-        </h2>
-        <p class="ragab-body ragab-body--links">
-          <a href="https://www.superlogical.com/rex/download">Rex</a>
-          <a href="https://github.com/ahmedragab20/nvim-config">neovim config</a>
-          <a href="https://github.com/ahmedragab20/pi">pi setup</a>
-        </p>
-      </section>
     </div>
-  </div>
+  </section>
 </PageLayout>
 
 <script>
+  import { bindKeyboard } from "@ragab/ui/bind-keyboard";
   import { bindSlips } from "@ragab/ui/bind-slips";
 
   bindSlips(document.documentElement);
+  bindKeyboard(document.documentElement);
 </script>

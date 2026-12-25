@@ -16,6 +16,10 @@
       "types": "./src/page/index.ts",
       "default": "./src/page/index.ts"
     },
+    "./bind-keyboard": {
+      "types": "./src/page/bind-keyboard.ts",
+      "default": "./src/page/bind-keyboard.ts"
+    },
     "./bind-slips": {
       "types": "./src/page/bind-slips.ts",
       "default": "./src/page/bind-slips.ts"

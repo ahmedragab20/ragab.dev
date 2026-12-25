@@ -15,7 +15,7 @@ Page tokens (CSS vars) → Page parts (home, blog)
 | Primitives | `Text`, `Kbd`, `Badge`, `Dot` |
 | Terminal | `Shell`, `Titlebar`, `Output`, `Line`, `Prompt`, `PromptRow`, `Cursor`, `Hint` |
 | Patterns | `ThemeProvider` / `useTheme`, full terminal shell |
-| Page | `Slip`, `SlipsToggle`, `Said`, `SawtMark`, `GxDialog`, `PostList`, `PageHeader`, `PageFooter`, `FoundersLink` |
+| Page | `Keyboard`, `Screen`, `ScreenPanel`, `TalkPanel`, `Slip`, `SlipsNote`, `PostList`, `PageHeader`, `PageFooter` |
 
 ## Theming
 
@@ -28,10 +28,11 @@ Page tokens (CSS vars) → Page parts (home, blog)
 ## Page surface
 
 The home page and blog import `@ragab/ui/page` and `@ragab/ui/page.css`. Their colours come from
-`@ragab/themes/page.css`, which reuses the palette token names but isn't in the theme picker. Type is Readex Pro,
-self-hosted. Page parts render to plain HTML, so keep them free of hooks.
+`@ragab/themes/page.css`, which reuses the palette token names but isn't in the theme picker. Type is Familjen
+Grotesk, self-hosted. Page parts render to plain HTML, so keep them free of hooks.
 
-`GxDialog` is a picture of another design system, so it has its own `--gx-*` tokens, font and corners.
+The home page's keyboard works from `bindKeyboard` and `bindSlips`: a few lines of script that set attributes, while CSS
+does the showing. Every panel is in the HTML, and all of them share one grid cell so the keys never move.
 
 ## Visual rules (hard)
 
@@ -41,7 +42,8 @@ self-hosted. Page parts render to plain HTML, so keep them free of hooks.
 | 1px borders, `border-radius: 0` | Soft cards, heavy shadows, rounded chrome |
 | Token colors only | Hard-coded palette hex in components |
 
-No vignettes, scanline overlays, or gradient washes. TUI = flat terminal surface. The page is flat and square too.
+No vignettes, scanline overlays, or gradient washes. TUI = flat terminal surface. The page is flat and square too,
+apart from the keyboard, which is a picture of a real one.
 
 ## Motion
 
