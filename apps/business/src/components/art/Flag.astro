@@ -1,0 +1,38 @@
+---
+// Signal flags. Each one spells the first letter of a client.
+interface Props {
+  name: "foodics" | "moasherat" | "gahwajix" | "abwaab" | "buildscan";
+}
+
+const { name } = Astro.props;
+---
+
+{name === "foodics" && (
+  <svg class="flag" viewBox="0 0 150 120" aria-hidden="true">
+    <path d="M0 0h150v112H0z" fill="#ffffff" />
+    <path d="M75 0l75 56-75 56L0 56z" fill="#cf2735" />
+  </svg>
+)}
+{name === "moasherat" && (
+  <svg class="flag" viewBox="0 0 150 120" aria-hidden="true">
+    <path d="M0 0h150v112H0z" fill="#174a9c" />
+    <path d="M0 0h20l55 41L130 0h20v15L95 56l55 41v15h-20L75 71l-55 41H0V97l55-41L0 15z" fill="#ffffff" />
+  </svg>
+)}
+{name === "gahwajix" && (
+  <svg class="flag" viewBox="0 0 150 120" aria-hidden="true">
+    <path d="M0 0h150v112H0z" fill="#ffc629" />
+    <path d="M25 0h25v112H25zM75 0h25v112H75zM125 0h25v112h-25z" fill="#174a9c" />
+  </svg>
+)}
+{name === "abwaab" && (
+  <svg class="flag" viewBox="0 0 150 120" aria-hidden="true">
+    <path d="M0 0h70v112H0z" fill="#ffffff" />
+    <path d="M70 0h80l-34 56 34 56H70z" fill="#174a9c" />
+  </svg>
+)}
+{name === "buildscan" && (
+  <svg class="flag" viewBox="0 0 150 120" aria-hidden="true">
+    <path d="M0 0h150l-34 56 34 56H0z" fill="#cf2735" />
+  </svg>
+)}

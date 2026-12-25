@@ -18,6 +18,7 @@ Personal site: a home page and blog, with a classic terminal at `/terminal`. Mon
 ```
 apps/web              Astro site: home, blog, terminal
 apps/api              Hono worker
+apps/business         business.ragab.dev, static page for founders
 packages/ui           Design system + Storybook
 packages/themes       Palette tokens
 packages/content-schema  Shared content types

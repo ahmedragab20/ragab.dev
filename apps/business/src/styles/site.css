@@ -1,0 +1,1145 @@
+:root {
+  --ink: #0b2a3f;
+  --pink: #f7b8b5;
+  --red: #cf2735;
+  --red-dark: #b81f2c;
+  --stamp: #c3123f;
+  --stamp-paper: #ffdbe0;
+  --yellow: #ffc629;
+  --sea: #0c4a63;
+  --sea-light: #0f5873;
+  --sea-line: #5b93a8;
+  --night: #08334a;
+  --mist: #d9ecf2;
+  --edge: max(5%, 20px);
+  --stamp-font: "Sofia Sans Condensed", "Arial Narrow", sans-serif;
+}
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--pink);
+  color: var(--ink);
+  font:
+    18px/1.5 "Jost Variable",
+    Jost,
+    "Century Gothic",
+    Futura,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2,
+h3 {
+  font-weight: 700;
+}
+a {
+  color: inherit;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+button {
+  font: inherit;
+}
+svg {
+  display: block;
+}
+a:focus-visible,
+button:focus-visible,
+.tab:has(:focus-visible) {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.hero a:focus-visible,
+#work a:focus-visible,
+.answers a:focus-visible {
+  outline-color: var(--ink);
+}
+section {
+  padding-inline: var(--edge);
+  overflow-x: clip;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.sprites {
+  position: absolute;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 28px;
+  background: var(--red);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover {
+  background: var(--red-dark);
+}
+.btn.small {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 18px;
+}
+.btn.big {
+  min-height: 56px;
+  padding: 0 31px;
+  font-size: 20px;
+}
+
+/* ---------- The ship ---------- */
+
+.hero {
+  position: relative;
+}
+nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px var(--edge);
+}
+.name {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.link {
+  font-weight: 500;
+  text-decoration: none;
+}
+.hero-copy {
+  position: absolute;
+  top: 104px;
+  left: var(--edge);
+  z-index: 2;
+  width: 46%;
+}
+h1 {
+  font-size: clamp(44px, 5.6vw, 88px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.hero-copy p {
+  max-width: 24em;
+  margin: 22px 0;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.ship {
+  width: 100%;
+  min-height: 460px;
+  aspect-ratio: 1360 / 820;
+  margin: -84px 0 -1px;
+}
+.puff {
+  transform: scale(0.7);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* ---------- Pick a problem ---------- */
+
+.deep {
+  position: relative;
+  padding-block: 64px 80px;
+  overflow: clip;
+  background: var(--sea);
+  color: #fff;
+}
+.deep > .wrap {
+  position: relative;
+}
+.deep h2 {
+  margin-bottom: 24px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 8px 14px;
+  border: 2px solid var(--sea-line);
+  border-radius: 10px;
+  background: var(--sea);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.tab:hover {
+  border-color: var(--yellow);
+}
+.tab input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tab:has(:checked) {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* Only the picked problem shows. A browser without :has() shows all six, one after another. */
+main:has(#pick-lost:checked) [data-problem]:not([data-problem="lost"]) {
+  display: none;
+}
+main:has(#pick-slow:checked) [data-problem]:not([data-problem="slow"]) {
+  display: none;
+}
+main:has(#pick-unsafe:checked) [data-problem]:not([data-problem="unsafe"]) {
+  display: none;
+}
+main:has(#pick-leaking:checked) [data-problem]:not([data-problem="leaking"]) {
+  display: none;
+}
+main:has(#pick-risky:checked) [data-problem]:not([data-problem="risky"]) {
+  display: none;
+}
+main:has(#pick-unbuilt:checked) [data-problem]:not([data-problem="unbuilt"]) {
+  display: none;
+}
+
+.look {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: center;
+  margin-top: 44px;
+}
+.say {
+  min-height: 4.2em;
+  font-size: clamp(38px, 4.6vw, 64px);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.call {
+  min-height: 58px;
+  margin-top: 30px;
+  padding: 6px 30px;
+  border: 0;
+  border-radius: 29px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.call:hover {
+  background: #ffd75e;
+}
+.frame {
+  position: relative;
+}
+.pic {
+  overflow: clip;
+  border: 10px solid var(--yellow);
+  border-radius: 34px;
+  background: var(--pink);
+}
+.pic svg {
+  width: 100%;
+  height: auto;
+}
+.look:not(.sorted) .ok,
+.look.sorted .bad {
+  display: none;
+}
+.stamp {
+  position: absolute;
+  bottom: 4%;
+  left: 32%;
+  padding: 4px 22px 10px;
+  border: 7px solid var(--stamp);
+  background: var(--stamp-paper);
+  color: var(--stamp);
+  font: 900 clamp(50px, 7vw, 96px) / 1 var(--stamp-font);
+  transform: rotate(-8deg);
+}
+.bubs i {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 2px solid var(--sea-line);
+  border-radius: 50%;
+}
+.bubs i:nth-child(1) {
+  top: 22%;
+  left: 1.2%;
+  width: 22px;
+}
+.bubs i:nth-child(2) {
+  top: 58%;
+  left: 3%;
+  width: 12px;
+}
+.bubs i:nth-child(3) {
+  top: 88%;
+  left: 1.6%;
+  width: 30px;
+}
+.bubs i:nth-child(4) {
+  top: 34%;
+  right: 1.4%;
+  width: 14px;
+}
+.bubs i:nth-child(5) {
+  top: 70%;
+  right: 1.6%;
+  width: 26px;
+}
+.bubs i:nth-child(6) {
+  top: 94%;
+  right: 1%;
+  width: 16px;
+}
+
+/* ---------- The answer to it ---------- */
+
+.answers {
+  padding-block: 60px 68px;
+  background: #fff;
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 52px;
+}
+.ans {
+  font-size: 21px;
+  line-height: 1.42;
+}
+.ans h3 {
+  margin-bottom: 8px;
+  color: var(--red-dark);
+  font-size: 21px;
+}
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  margin-top: 36px;
+}
+
+/* ---------- The review, then the monthly work ---------- */
+
+#start {
+  padding-block: 84px 92px;
+  background: var(--night);
+  color: #fff;
+}
+#start h2 {
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 16px 56px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+.intro p {
+  max-width: 34em;
+  color: var(--mist);
+}
+.walk {
+  height: 126px;
+  margin-left: 150px;
+}
+.walker {
+  width: 100%;
+  transform: translateX(calc(100% - 100px));
+}
+.walker svg {
+  width: 76px;
+  height: 130px;
+}
+.legA,
+.legB {
+  transform-origin: 71px 150px;
+}
+.plan {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 28px 28px 28px 150px;
+  border-radius: 300px 36px 36px 300px;
+  background: var(--red);
+}
+.room {
+  position: relative;
+  padding: 24px 22px 28px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.room h3 {
+  margin-bottom: 8px;
+  font-size: 25px;
+}
+.chk {
+  position: absolute;
+  top: -15px;
+  right: 12px;
+  padding: 1px 9px 3px;
+  border: 3px solid var(--stamp);
+  background: var(--stamp-paper);
+  color: var(--stamp);
+  font: 900 23px/1.1 var(--stamp-font);
+  transform: rotate(6deg);
+}
+#start .stay {
+  max-width: 15em;
+  margin: 84px 0 40px;
+}
+.ports {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 36px;
+}
+.port {
+  width: 132px;
+  margin-bottom: 14px;
+}
+.ports h3 {
+  margin-bottom: 4px;
+  font-size: 25px;
+  line-height: 1.15;
+}
+.ports p {
+  color: var(--mist);
+}
+
+/* ---------- Work ---------- */
+
+#work {
+  padding-bottom: 88px;
+  border-top: 6px solid var(--ink);
+}
+.crews {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px;
+}
+.crew {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.flag {
+  width: 150px;
+}
+.crew h3 {
+  margin-bottom: 4px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.score {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 44px 64px;
+  align-items: center;
+  margin-top: 68px;
+}
+.score h2 {
+  margin-bottom: 14px;
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.score p + p {
+  margin-top: 12px;
+}
+.score a {
+  white-space: nowrap;
+}
+.slam {
+  justify-self: start;
+  padding: 8px 30px 16px;
+  border: 8px solid #b3102f;
+  background: var(--stamp-paper);
+  color: #b3102f;
+  font: 900 clamp(50px, 6.6vw, 96px) / 1 var(--stamp-font);
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+/* ---------- Questions ---------- */
+
+.questions {
+  padding-block: 72px;
+  background: #fff;
+}
+.questions .three {
+  column-gap: 48px;
+}
+.questions h3 {
+  margin-bottom: 8px;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+/* ---------- Write to me (the 404 page uses this too) ---------- */
+
+#write {
+  padding-top: 72px;
+  overflow: clip;
+  background: var(--night);
+  color: #fff;
+}
+.last {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 16px 48px;
+  align-items: end;
+  width: calc(100% - 2 * var(--edge));
+}
+.last > :first-child {
+  padding-bottom: 56px;
+}
+.last h1,
+.last h2 {
+  font-size: clamp(40px, 4.8vw, 66px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.missing h1 {
+  text-wrap: balance;
+}
+.last p {
+  max-width: 28em;
+  margin: 22px 0 28px;
+  color: var(--mist);
+  font-size: 20px;
+}
+.adrift {
+  justify-self: end;
+  width: 100%;
+  max-width: 540px;
+  margin-bottom: -64px;
+}
+.shore {
+  position: relative;
+  width: 100%;
+  min-height: 64px;
+  margin-bottom: -1px;
+  aspect-ratio: 1360 / 70;
+}
+.sea {
+  position: relative;
+  padding: 44px var(--edge) 40px;
+  background: var(--sea-light);
+  color: #e6f3f7;
+}
+.sea .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: space-between;
+}
+.missing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.missing .last {
+  flex: 1;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1199px) {
+  .ship {
+    margin-top: 0;
+  }
+  .hero-copy {
+    position: static;
+    width: auto;
+    padding: 16px var(--edge) 8px;
+  }
+  .hero-copy p {
+    max-width: 24em;
+  }
+}
+@media (max-width: 1099px) {
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .look {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .say {
+    min-height: 0;
+  }
+  .bubs {
+    display: none;
+  }
+  .walk {
+    width: 76px;
+    margin: 0 auto;
+  }
+  .walker {
+    transform: none;
+  }
+  .plan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 130px 16px 16px;
+    border-radius: 200px 200px 28px 28px;
+  }
+}
+@media (max-width: 899px) {
+  .three,
+  .crews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ports {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .crews {
+    padding-top: 44px;
+  }
+  .crew {
+    flex-direction: row;
+  }
+  .flag {
+    flex: none;
+    width: 92px;
+  }
+}
+@media (max-width: 640px) {
+  .link {
+    display: none;
+  }
+  .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ports {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Movement ----------
+   Every element above already has its finished look. Movement only adds an entrance or a sway,
+   so reduced motion and browsers without scroll timelines get the finished page. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .btn,
+  .call,
+  .tab {
+    transition:
+      transform 0.2s,
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .btn:hover,
+  .call:hover,
+  .tab:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active,
+  .call:active,
+  .tab:active {
+    transform: scale(0.97);
+  }
+
+  /* Always on, and slow */
+  .wheel {
+    transform-origin: 1010px 632px;
+    animation: turn 9s linear infinite;
+  }
+  .pump {
+    animation: pump 1.8s ease-in-out infinite;
+  }
+  .p2 {
+    animation-delay: -0.6s;
+  }
+  .p3 {
+    animation-delay: -1.2s;
+  }
+  .wave {
+    animation: sway 7s ease-in-out infinite;
+  }
+  .bob {
+    animation: bob 5s ease-in-out infinite;
+  }
+  .rock {
+    transform-origin: 980px 640px;
+    animation: rock 8s ease-in-out infinite;
+  }
+  .puff {
+    animation: puff 8s ease-out infinite;
+  }
+  .p4 {
+    animation-delay: -4s;
+  }
+
+  /* When a problem is picked or fixed, then at rest */
+  .say,
+  .ans p {
+    animation: arrive 0.4s ease-out;
+  }
+  .pic svg {
+    animation: swap 0.45s ease-out;
+  }
+  .sorted .pic {
+    animation: jolt 0.3s 0.2s;
+  }
+  .sorted .ok {
+    animation: come 0.4s ease-out;
+  }
+  .stamp {
+    animation: thump 0.35s cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  .hang,
+  .wob {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: hang 1.8s ease-out;
+  }
+  .wob {
+    transform-origin: 50% 100%;
+  }
+  .w2 {
+    animation-delay: 0.2s;
+  }
+  .crowd use {
+    animation: hop 0.45s ease-in-out 2;
+  }
+  .crowd use:nth-child(3n) {
+    animation-delay: 0.15s;
+  }
+  .crowd use:nth-child(3n + 1) {
+    animation-delay: 0.3s;
+  }
+  .bobs {
+    animation: bob 2.4s ease-in-out 3;
+  }
+  .flee {
+    animation: flee 1.8s ease-out;
+  }
+  .flow {
+    animation: flow 1.1s linear 7;
+  }
+  .swing {
+    transform-origin: 430px 60px;
+    animation: swing 4.5s ease-out;
+  }
+  .whee {
+    animation: whee 0.9s ease-in;
+  }
+
+  /* Moved by scrolling */
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline: --hero block;
+    }
+    .sun,
+    .cloud,
+    .fish1,
+    .fish2,
+    .boat,
+    .drive {
+      animation: sun linear both;
+      animation-timeline: --hero;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    .cloud {
+      animation-name: cloud;
+    }
+    .fish1 {
+      animation-name: fish1;
+    }
+    .fish2 {
+      animation-name: fish2;
+    }
+    .boat {
+      transform-origin: 980px 640px;
+      animation-name: sail;
+    }
+    .drive {
+      transform-origin: 1010px 632px;
+      animation-name: drive;
+    }
+
+    .deep {
+      view-timeline: --deep block;
+    }
+    .bubs i {
+      animation: rise linear both;
+      animation-timeline: --deep;
+    }
+    .bubs i:nth-child(2n) {
+      animation-name: rise2;
+    }
+
+    .frame,
+    .ans,
+    .port,
+    .flag,
+    .slam,
+    .adrift {
+      animation: frame linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    .ans {
+      animation-name: lift;
+      animation-range: entry 0% cover 24%;
+    }
+    .ans:nth-child(2) {
+      animation-range: entry 0% cover 29%;
+    }
+    .ans:nth-child(3) {
+      animation-range: entry 0% cover 34%;
+    }
+    .port {
+      animation-name: roll;
+      animation-range: entry 0% cover 34%;
+    }
+    .flag {
+      transform-origin: 50% 0;
+      animation-name: unfurl;
+      animation-range: entry 0% cover 26%;
+    }
+    .crew:nth-child(2n) .flag {
+      animation-range: entry 0% cover 32%;
+    }
+    .slam {
+      animation-name: slam;
+      animation-timing-function: ease-in;
+      animation-range: cover 16% cover 26%;
+    }
+    .adrift {
+      animation-name: adrift;
+      animation-range: entry 0% entry 100%;
+    }
+    .chk {
+      animation: check ease-in both;
+      animation-timeline: view();
+      animation-range: cover 26% cover 32%;
+    }
+
+    /* On wide screens the engineer walks the hull, and each stamp lands as he passes. */
+    @media (min-width: 1100px) {
+      .tour {
+        view-timeline: --tour block;
+      }
+      .walker {
+        animation: walk linear both;
+        animation-timeline: --tour;
+        animation-range: cover 24% cover 64%;
+      }
+      .legA,
+      .legB {
+        animation: step linear both 9;
+        animation-timeline: --tour;
+        animation-range: cover 24% cover 64%;
+      }
+      .legB {
+        animation-direction: reverse;
+      }
+      .chk {
+        animation-timeline: --tour;
+        animation-range: cover 30% cover 33%;
+      }
+      .room:nth-child(2) .chk {
+        animation-range: cover 40% cover 43%;
+      }
+      .room:nth-child(3) .chk {
+        animation-range: cover 50% cover 53%;
+      }
+      .room:nth-child(4) .chk {
+        animation-range: cover 60% cover 63%;
+      }
+    }
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pump {
+  50% {
+    transform: translateY(16px);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: translateX(-26px);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(14px);
+  }
+}
+@keyframes rock {
+  0%,
+  100% {
+    transform: rotate(-0.35deg);
+  }
+  50% {
+    transform: rotate(0.35deg);
+  }
+}
+@keyframes puff {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(54px, -26px) scale(1.35);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes jolt {
+  30% {
+    transform: translate(4px, 6px) rotate(0.5deg);
+  }
+  65% {
+    transform: translate(-3px, -2px) rotate(-0.3deg);
+  }
+}
+@keyframes thump {
+  from {
+    opacity: 0;
+    transform: rotate(-20deg) scale(2.4);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.94);
+  }
+}
+@keyframes hang {
+  0% {
+    transform: rotate(16deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+  85% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes flee {
+  from {
+    transform: translateX(190px);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -82;
+  }
+}
+@keyframes swing {
+  0% {
+    transform: rotate(-12deg);
+  }
+  22% {
+    transform: rotate(8deg);
+  }
+  44% {
+    transform: rotate(-6deg);
+  }
+  66% {
+    transform: rotate(3deg);
+  }
+  84% {
+    transform: rotate(-1deg);
+  }
+}
+@keyframes whee {
+  from {
+    transform: translate(78px, -92px) rotate(24deg);
+  }
+}
+@keyframes sun {
+  to {
+    transform: translateY(190px);
+  }
+}
+@keyframes cloud {
+  to {
+    transform: translateX(-300px);
+  }
+}
+@keyframes fish1 {
+  to {
+    transform: translateX(-330px);
+  }
+}
+@keyframes fish2 {
+  to {
+    transform: translateX(300px);
+  }
+}
+@keyframes sail {
+  to {
+    transform: translateX(-10px) rotate(-1deg);
+  }
+}
+@keyframes drive {
+  to {
+    transform: rotate(-540deg);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(260px);
+  }
+  to {
+    transform: translateY(-420px);
+  }
+}
+@keyframes rise2 {
+  from {
+    transform: translateY(120px);
+  }
+  to {
+    transform: translateY(-200px);
+  }
+}
+@keyframes frame {
+  from {
+    transform: translateY(70px) rotate(2.5deg) scale(0.93);
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(64px);
+  }
+}
+@keyframes roll {
+  from {
+    transform: translateX(-70px) rotate(-130deg);
+  }
+}
+@keyframes unfurl {
+  from {
+    transform: scaleY(0.08) skewX(-10deg);
+  }
+  70% {
+    transform: scaleY(1.06) skewX(4deg);
+  }
+}
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: rotate(-24deg) scale(2.3);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes adrift {
+  from {
+    transform: translateX(190px) rotate(9deg);
+  }
+}
+@keyframes check {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(2.4);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes walk {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100% - 100px));
+  }
+}
+@keyframes step {
+  25% {
+    transform: rotate(26deg);
+  }
+  75% {
+    transform: rotate(-26deg);
+  }
+}

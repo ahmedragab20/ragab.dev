@@ -1,0 +1,61 @@
+---
+// ".bad" is the problem, ".ok" is the same place once it is fixed. The CSS shows one of them.
+---
+
+<svg viewBox="0 0 720 540" aria-hidden="true">
+  <path d="M0 0h720v540H0z" fill="#f7b8b5" />
+  <circle cx="150" cy="190" r="110" fill="#ffe0d2" />
+  <path d="M430 150h290v300H430z" fill="#ffffff" />
+  <path d="M418 138h302v16H418z" fill="#cf2735" />
+  <path d="M560 20h84v118h-84z" fill="#ffc629" />
+  <path d="M560 20h84v34h-84z" fill="#0b2a3f" />
+  <path d="M618 54h26v84h-26z" fill="#e39a12" />
+  <path d="M446 268h66v172h-66z" fill="#ffc629" />
+  <g class="bad">
+    <path d="M540 268h66v172h-66z" fill="#0f5873" />
+    <path d="M532 318l82 22v18l-82-22zM532 392l82-24v18l-82 24z" fill="#e39a12" />
+    <path d="M634 268h66v172h-66z" fill="#0f5873" />
+    <path d="M626 318l82 22v18l-82-22zM626 392l82-24v18l-82 24z" fill="#e39a12" />
+  </g>
+  <g class="ok">
+    <path d="M540 268h66v172h-66z" fill="#ffc629" />
+    <path d="M634 268h66v172h-66z" fill="#ffc629" />
+  </g>
+  <path d="M0 440h720v100H0z" fill="#0c4a63" />
+  <path d="M0 440h720v12H0z" fill="#0b2a3f" />
+  <g class="bad">
+    <path d="M446 186h252v56H446z" fill="#cf2735" />
+    <text x="572" y="224" text-anchor="middle" font-size="33" font-weight="700" fill="#ffffff">Please wait</text>
+    <g class="crowd">
+      <use href="#cust" x="8" y="300" fill="#0f5873" color="#8a5638" />
+      <use href="#cust" x="72" y="300" fill="#ffffff" color="#7a3f1d" />
+      <use href="#cust" x="136" y="300" fill="#cf2735" color="#b37748" />
+      <use href="#cust" x="200" y="300" fill="#174a9c" color="#d59a6c" />
+      <use href="#cust" x="264" y="300" fill="#0f5873" color="#e8b98f" />
+      <use href="#cust" x="328" y="300" fill="#ffffff" color="#8a5638" />
+      <use href="#cust" x="-24" y="352" fill="#cf2735" color="#d59a6c" />
+      <use href="#cust" x="40" y="352" fill="#174a9c" color="#e8b98f" />
+      <use href="#cust" x="104" y="352" fill="#e39a12" color="#8a5638" />
+      <use href="#cust" x="168" y="352" fill="#0f5873" color="#7a3f1d" />
+      <use href="#cust" x="232" y="352" fill="#ffffff" color="#b37748" />
+      <use href="#cust" x="296" y="352" fill="#cf2735" color="#d59a6c" />
+      <use href="#cust" x="360" y="352" fill="#174a9c" color="#e8b98f" />
+    </g>
+    <use href="#cust" x="449" y="312" fill="#cf2735" color="#d59a6c" />
+  </g>
+  <g class="ok">
+    <path d="M446 186h252v56H446z" fill="#0f5873" />
+    <text x="572" y="224" text-anchor="middle" font-size="31" font-weight="700" fill="#ffffff">Welcome aboard</text>
+    <use href="#cust" x="449" y="312" fill="#cf2735" color="#d59a6c" />
+    <use href="#cust" x="543" y="312" fill="#174a9c" color="#e8b98f" />
+    <use href="#cust" x="637" y="312" fill="#0f5873" color="#d59a6c" />
+    <use href="#cust" x="360" y="320" fill="#0f5873" color="#d59a6c" />
+    <use href="#cust" x="20" y="316" fill="#cf2735" color="#d59a6c" />
+    <use href="#cust" x="280" y="320" fill="#ffffff" color="#e8b98f" />
+    <use href="#me" x="120" y="206" />
+    <path d="M160 314l-28 34 14 34" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M224 314l36-30 4-44" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="146" cy="384" r="10" fill="#8a5638" />
+    <circle cx="264" cy="236" r="10" fill="#8a5638" />
+  </g>
+</svg>

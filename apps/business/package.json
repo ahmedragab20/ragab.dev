@@ -1,0 +1,23 @@
+{
+  "name": "@ragab/business",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "deploy": "astro build && wrangler pages deploy dist --project-name=ragab-business"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/sofia-sans-condensed": "^5.3.1",
+    "astro": "^5.13.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.28.1"
+  }
+}

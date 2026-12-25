@@ -1,0 +1,26 @@
+---
+import Bottle from "../components/art/Bottle.astro";
+import Wave from "../components/art/Wave.astro";
+import { site } from "../data/site";
+import Page from "../layouts/Page.astro";
+---
+
+<Page title={`Page not found | ${site.name}`} noindex>
+  <main id="write" class="missing">
+    <div class="wrap last">
+      <div>
+        <h1>This page isn’t on board</h1>
+        <p>The link may be old, or have a typing mistake in it.</p>
+        <a class="btn big" href="/">Back to the ship</a>
+      </div>
+      <div class="adrift"><Bottle /></div>
+    </div>
+    <Wave />
+    <div class="sea">
+      <div class="wrap">
+        <span>{site.name}</span>
+        <span>My technical site is <a href="https://ragab.dev">ragab.dev</a></span>
+      </div>
+    </div>
+  </main>
+</Page>
