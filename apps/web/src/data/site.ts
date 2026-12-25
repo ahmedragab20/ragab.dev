@@ -7,7 +7,7 @@ export const site: SiteConfig = {
   location: "Egypt",
   status: "Available",
   bio: [
-    "I build AI-integrated developer tools and fast, honest web systems.",
+    "I build AI-integrated developer tools and fast, honest systems.",
     "Fullstack engineer at Foodics — 7+ years on the web",
   ],
   stack: [
