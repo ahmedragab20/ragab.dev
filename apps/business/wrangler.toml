@@ -1,4 +1,16 @@
-# Cloudflare Pages config for @ragab/business (static files, no Functions)
+# Cloudflare Workers config for @ragab/business (static files only, no Worker code)
+# Deployed from monorepo root via: pnpm --filter @ragab/business run deploy
 name = "ragab-business"
 compatibility_date = "2025-07-01"
-pages_build_output_dir = "dist"
+
+# Only business.ragab.dev serves the site, no copy on workers.dev
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "business.ragab.dev"
+custom_domain = true
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
