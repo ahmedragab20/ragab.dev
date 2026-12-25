@@ -8,7 +8,7 @@ export const site: SiteConfig = {
   status: "Available",
   bio: [
     "I build AI-integrated developer tools and fast, honest systems.",
-    "Fullstack engineer at Foodics — 7+ years on the web",
+    "Fullstack engineer at Foodics — 7+ years in software",
   ],
   stack: [
     "languages   typescript · go · rust · php",
@@ -23,6 +23,7 @@ export const site: SiteConfig = {
     twitter: "x.com/___rgbx",
     linkedin: "linkedin.com/in/ahmed-ragab-bb75541b3",
   },
+  founders: "https://business.ragab.dev",
   experience: [
     {
       role: "Full-stack engineer",
