@@ -1267,7 +1267,7 @@ function handleCommand(key: string, args: string[], ctx: Ctx): Draft[] | null {
     case "neofetch":
       return [
         {
-          text: `       .--.        ${site.name.toLowerCase().replace(/\s+/g, "")}@ragab.dev`,
+          text: `       .--.        ${site.contact.email}`,
           tone: "bright",
         },
         { text: "      |o_o |       ---------------" },

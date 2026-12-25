@@ -18,9 +18,9 @@ export const site: SiteConfig = {
     "infra       docker · cloudflare",
   ],
   contact: {
-    email: "ahmedragab20901@gmail.com",
+    email: "hi@ragab.dev",
     github: "github.com/ahmedragab20",
-    twitter: "x.com/__rgbx",
+    twitter: "x.com/___rgbx",
     linkedin: "linkedin.com/in/ahmed-ragab-bb75541b3",
   },
   experience: [
